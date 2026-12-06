@@ -1,0 +1,18 @@
+{
+ "station": "nehemias",
+ "frames": 180,
+ "contiguous": true,
+ "missing": [],
+ "logged_frames": 180,
+ "s_per_frame_mean": 61.5,
+ "s_per_frame_min": 37.4,
+ "s_per_frame_max": 116.0,
+ "cpu_s_total": 11075.0,
+ "peak_rss_MB": 4160,
+ "diff_boundary_mean": 3.882,
+ "diff_inside_mean": 3.953,
+ "boundary_ratio": 0.982,
+ "diff_max": 6.784,
+ "mp4": "nehemias_24fps.mp4",
+ "mp4_bytes": 1204105
+}
