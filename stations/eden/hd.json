@@ -1,0 +1,10 @@
+{
+ "_doc": "HD batch overrides (scripts/hd.py). vertical: subject (u,v)=(0.10,-0.08) of the 16:9 hero placed at 33% from the top of the 9:16 frame",
+ "set": {},
+ "vertical": {
+  "lens_mul": 0.62,
+  "shift_y": -0.1391,
+  "yaw": 6.843,
+  "pitch": 0.0
+ }
+}

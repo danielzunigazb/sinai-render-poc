@@ -8,6 +8,7 @@ ap.add_argument('--res',default='960x540'); ap.add_argument('--spp',type=int,def
 ap.add_argument('--stage',type=int,default=9); ap.add_argument('--camh',type=float,default=4.0); ap.add_argument('--pitch',type=float,default=6.0)
 ap.add_argument('--lens',type=float,default=24.0); ap.add_argument('--sun_el',type=float,default=9.0); ap.add_argument('--sun_rot',type=float,default=0.0)
 ap.add_argument('--exp',type=float,default=-3.5); ap.add_argument('--assets',type=int,default=1); ap.add_argument('--quality',type=float,default=1.0); ap.add_argument('--path',default=''); ap.add_argument('--frames',default=''); ap.add_argument('--outdir',default='renders/path'); ap.add_argument('--device',default='AUTO',help='CPU|GPU|AUTO'); ap.add_argument('--haze',type=float,default=0.5); ap.add_argument('--smoke',type=float,default=1.0); ap.add_argument('--cirrus',type=float,default=1.0); ap.add_argument('--cirrus_str',type=float,default=6.0); ap.add_argument('--fog_tint',type=float,default=0.9); ap.add_argument('--save',default='')
+ap.add_argument('--variant',default=''); ap.add_argument('--hdcfg',default='stations/sinai/hd.json'); ap.add_argument('--depth',action='store_true')
 ap.add_argument('--camx',type=float,default=0.0); ap.add_argument('--camy',type=float,default=0.0); ap.add_argument('--yaw',type=float,default=0.0)
 A=ap.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:])
 RX,RY=map(int,A.res.split('x'))
@@ -178,6 +179,7 @@ cy.use_adaptive_sampling=True; cy.adaptive_threshold=0.02
 sc.render.resolution_x=RX; sc.render.resolution_y=RY; sc.render.resolution_percentage=100
 sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=A.exp
 sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_depth='16'
+import hd; HDC=hd.load_cfg(A.hdcfg) if A.variant else None; sc.view_layers[0].use_pass_z=bool(A.depth)
 os.makedirs(os.path.dirname(A.out) or '.',exist_ok=True); sc.render.filepath=A.out
 if A.save: bpy.ops.wm.save_as_mainfile(filepath=A.save)
 if A.path:
@@ -190,11 +192,13 @@ if A.path:
     idx=idx or list(range(N)); os.makedirs(A.outdir,exist_ok=True); log=open(os.path.join(A.outdir,'frames_log.jsonl'),'a')
     for k in idx:
         fp=os.path.join(A.outdir,f'frame_{k:04d}.png')
-        if os.path.exists(fp): print('skip',k); continue                      # resumable
+        if os.path.exists(fp) and (not A.depth or os.path.exists(os.path.join(A.outdir,f'depth_{k:04d}.png'))): print('skip',k); continue   # resumable
         p=P[k]; gzv=float(ground_z(p['x'],p['y']))
         cam.location=(p['x'],p['y'],p['z'] if 'z' in p else gzv+p['h']); cam.rotation_euler=(math.radians(90+p['pitch']),0,math.radians(-p['yaw'])); cd.lens=p['lens']
+        if A.variant: hd.adjust(cam,p,A.variant,HDC)
         sc.render.filepath=fp; t0=time.time(); bpy.ops.render.render(write_still=True); dt=time.time()-t0
-        log.write(json.dumps({'frame':k,'seconds':round(dt,1),'res':A.res,'spp':A.spp,'cam':p})+'\n'); log.flush(); print('FRAME',k,round(dt,1),'s')
+        if A.depth: hd.save_depth(sc,os.path.join(A.outdir,f'depth_{k:04d}.png'),A.variant or 'h1080')
+        log.write(json.dumps({'frame':k,'seconds':round(dt,1),'variant':A.variant,'lens_used':round(cd.lens,3),'shift_y':cd.shift_y,'res':A.res,'spp':A.spp,'cam':p})+'\n'); log.flush(); print('FRAME',k,round(dt,1),'s')
 else:
     t=time.time(); bpy.ops.render.render(write_still=True); print('RENDER_SECONDS',round(time.time()-t,1))
     

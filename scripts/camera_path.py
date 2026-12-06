@@ -2,7 +2,7 @@
 Position: centripetal Catmull-Rom through key positions; the camera rides at height h above a *smoothed* ground.
 Orientation is derived, not hand-set: yaw = bearing to the Tabernacle court + bias(t);  pitch = elevation of the court + 0.5*half-VFOV + extra(t)
 (keeps the court in the lower third while the massif and the smoke column fill the frame). Frame 0 reproduces the hero (yaw -10, pitch 14, lens 22).
-  python scripts/camera_path.py [N]  -> data/camera_path_sinai.json"""
+  python scripts/camera_path.py [N] [out=data/camera_path_sinai.json]   (HD batch: 240 data/camera_path_sinai_240.json)"""
 import json, math, sys, numpy as np
 COURT=(-104.0,5.0); SUMMIT=(-488.0,1538.0)
 _d=np.load('data/terrain_near.npz'); _us,_vs,_H=_d['us'],_d['vs'],_d['H']
@@ -36,6 +36,6 @@ if __name__=='__main__':
     P=[pose(k/(N-1)) for k in range(N)]
     z=np.array([p['zg'] for p in P]); zs=np.convolve(np.pad(z,(6,6),mode='edge'),np.ones(13)/13,mode='valid')   # smooth the camera's vertical path
     for p,zz in zip(P,zs): p['z']=float(zz); p['h']=float(zz-gz_s(p['x'],p['y']))
-    json.dump({'station':'sinai','version':2,'frames':N,'frame_size':[1920,1080],'poses':[dict(frame=k,**p) for k,p in enumerate(P)]},open('data/camera_path_sinai.json','w'),indent=1)
+    json.dump({'station':'sinai','version':2,'frames':N,'frame_size':[1920,1080],'poses':[dict(frame=k,**p) for k,p in enumerate(P)]},open(sys.argv[2] if len(sys.argv)>2 else 'data/camera_path_sinai.json','w'),indent=1)
     for k in (0,45,90,135,N-1): p=P[k]; print(k,{a:round(b,1) for a,b in p.items() if a in('x','y','z','yaw','pitch','lens')})
     ds=[math.dist((P[i]['x'],P[i]['y'],P[i]['z']),(P[i+1]['x'],P[i+1]['y'],P[i+1]['z'])) for i in range(N-1)]; print('path length %.0f m, step max %.2f m'%(sum(ds),max(ds)))

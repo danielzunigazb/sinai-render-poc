@@ -1,0 +1,109 @@
+name: render-hd
+run-name: hd ${{ inputs.station }} ${{ inputs.variants }} ${{ inputs.frames }} ${{ inputs.spp }}spp
+# HD batch (BRIEF-render-HD): h1080 = 1920x1080, v1280 = 720x1280 vertical camera, 240 frames, 8-bit depth, WebP q75 + AVIF q50 encoded in-job.
+on:
+  workflow_dispatch:
+    inputs:
+      station:
+        description: "Station folder under stations/ (sinai uses scripts/scene_build.py)"
+        required: true
+      variants:
+        description: "Comma list: h1080,v1280"
+        default: "h1080,v1280"
+      frames:
+        description: "Frames (e.g. 0,239 or 96-119). Empty = all 240 split into chunks"
+        default: ""
+      chunk_h:
+        description: "Frames per job for h1080"
+        default: "24"
+      chunk_v:
+        description: "Frames per job for v1280"
+        default: "24"
+      spp:
+        description: "Samples per pixel"
+        default: "24"
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          FRAMES: ${{ inputs.frames }}
+          VARIANTS: ${{ inputs.variants }}
+          CH: ${{ inputs.chunk_h }}
+          CV: ${{ inputs.chunk_v }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          inc = []
+          for v in [x.strip() for x in os.environ['VARIANTS'].split(',') if x.strip()]:
+              assert v in ('h1080', 'v1280'), v
+              if os.environ['FRAMES'].strip():
+                  inc.append({'variant': v, 'id': f'{v}-x', 'frames': os.environ['FRAMES'].strip()})
+              else:
+                  c = int(os.environ['CH'] if v == 'h1080' else os.environ['CV'])
+                  for i, a in enumerate(range(0, 240, c)):
+                      inc.append({'variant': v, 'id': f'{v}-{i:02d}', 'frames': f'{a}-{min(a + c, 240) - 1}'})
+          print('matrix=' + json.dumps({'include': inc}))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: System libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+      - name: Python deps
+        run: pip install -r requirements.txt
+      - name: Machine info
+        run: |
+          nproc; free -g | head -2
+      - name: Render
+        env:
+          FRAMES: ${{ matrix.frames }}
+          VARIANT: ${{ matrix.variant }}
+          SPP: ${{ inputs.spp }}
+          STATION: ${{ inputs.station }}
+        run: |
+          mkdir -p out
+          if [ "$VARIANT" = h1080 ]; then RES=1920x1080; else RES=720x1280; fi
+          if [ "$STATION" = "sinai" ]; then
+            python scripts/measure.py out/metrics_${{ matrix.id }}.json -- python scripts/scene_build.py -- \
+              --device CPU --path data/camera_path_sinai_240.json --frames "$FRAMES" --outdir out \
+              --res "$RES" --spp "$SPP" --sun_rot -82 --sun_el 10 --exp -3.3 --cirrus 0.5 \
+              --variant "$VARIANT" --hdcfg stations/sinai/hd.json --depth
+          else
+            python scripts/measure.py out/metrics_${{ matrix.id }}.json -- python scripts/render_station.py \
+              --station "$STATION" --path camera_path_240.json --variant "$VARIANT" --depth --frames "$FRAMES" --outdir out --spp "$SPP"
+          fi
+      - name: Encode WebP/AVIF + depth
+        if: always()
+        run: |
+          [ -f out/frames_log.jsonl ] && mv out/frames_log.jsonl out/frames_log_${{ matrix.id }}.jsonl || true
+          python -I scripts/encode_hd.py out enc ${{ matrix.variant }}
+          cp out/frames_log_*.jsonl out/metrics_*.json enc/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hd-${{ inputs.station }}-${{ matrix.id }}
+          path: enc/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hdpng-${{ inputs.station }}-${{ matrix.id }}
+          path: out/frame_*.png
+          retention-days: 5
+          if-no-files-found: ignore
