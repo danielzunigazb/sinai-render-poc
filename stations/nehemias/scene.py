@@ -12,7 +12,7 @@ from templo.scene import MOUNT, PLAT, in_mount
 def build(sc,A):
     A={**A,'focus':(120.0,-250.0),'radius':650.0}
     def corridor(x,y):
-        t=max(0.0,min(1.0,((x-240)*(-30)+(y+410)*72)/(30*30+72*72))); return math.hypot(x-(240-30*t),y-(-410+72*t))<3.0
+        t=max(0.0,min(1.0,((x-240)*(-30)+(y+410)*72)/(30*30+72*72))); return math.hypot(x-(240-30*t),y-(-410+72*t))<9.0
     keep=lambda x,y: inside(x,y) or in_mount(x,y) or corridor(x,y)
     gz,nz,rng,M=J.landscape(sc,A,keepout=keep,trees=180,shrubs=7000,stones=2600,season=A.get('season','autumn'),grass_box=(200,300,-470,-300,9000))
     m_old=J.ashlar_mat('old_wall',(0.55,0.51,0.44,1),course=0.8,block=1.6,weather=0.95)
