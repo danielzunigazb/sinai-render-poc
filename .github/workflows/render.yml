@@ -62,9 +62,47 @@ jobs:
           python scripts/measure.py out/metrics_${{ matrix.id }}.json -- python scripts/scene_build.py -- \
             --device CPU --path data/camera_path_sinai.json --frames "$FRAMES" --outdir out \
             --res "$RES" --spp "$SPP" --sun_rot -82 --sun_el 10 --exp -3.3 --cirrus 0.5
+      - name: Unique log name
+        if: always()
+        run: |
+          [ -f out/frames_log.jsonl ] && mv out/frames_log.jsonl out/frames_log_${{ matrix.id }}.jsonl || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: frames-${{ matrix.id }}
           path: out/
           if-no-files-found: warn
+  collect:
+    needs: render
+    if: ${{ always() && needs.render.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: all
+      - name: Summary and preview video
+        env:
+          FPS: "24"
+        run: |
+          cd all
+          n=$(ls frame_*.png 2>/dev/null | wc -l)
+          echo "frames collected: $n"
+          python3 - <<'PY'
+          import glob, json
+          t=[]
+          for f in glob.glob("frames_log_*.jsonl"):
+              for l in open(f):
+                  t.append(json.loads(l)["seconds"])
+          if t: print("per-frame seconds: n=%d mean=%.1f min=%.1f max=%.1f" % (len(t), sum(t)/len(t), min(t), max(t)))
+          PY
+          if [ "$n" -gt 1 ]; then
+            ffmpeg -loglevel error -y -framerate "$FPS" -pattern_type glob -i 'frame_*.png' -c:v libx264 -pix_fmt yuv420p -crf 20 preview.mp4 && ls -la preview.mp4
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: all-frames
+          path: all/
+          if-no-files-found: error
