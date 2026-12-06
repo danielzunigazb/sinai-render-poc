@@ -1,0 +1,18 @@
+{
+ "station": "eden",
+ "frames": 180,
+ "contiguous": true,
+ "missing": [],
+ "logged_frames": 180,
+ "s_per_frame_mean": 76.3,
+ "s_per_frame_min": 49.9,
+ "s_per_frame_max": 116.8,
+ "cpu_s_total": 13736.0,
+ "peak_rss_MB": 6480,
+ "diff_boundary_mean": 9.317,
+ "diff_inside_mean": 9.241,
+ "boundary_ratio": 1.008,
+ "diff_max": 11.338,
+ "mp4": "eden_24fps.mp4",
+ "mp4_bytes": 5174144
+}

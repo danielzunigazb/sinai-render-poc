@@ -1,0 +1,18 @@
+{
+ "station": "nueva_jerusalen",
+ "frames": 180,
+ "contiguous": true,
+ "missing": [],
+ "logged_frames": 180,
+ "s_per_frame_mean": 36.0,
+ "s_per_frame_min": 21.4,
+ "s_per_frame_max": 48.4,
+ "cpu_s_total": 6479.0,
+ "peak_rss_MB": 1131,
+ "diff_boundary_mean": 5.795,
+ "diff_inside_mean": 5.638,
+ "boundary_ratio": 1.028,
+ "diff_max": 8.646,
+ "mp4": "nueva_jerusalen_24fps.mp4",
+ "mp4_bytes": 2173036
+}
