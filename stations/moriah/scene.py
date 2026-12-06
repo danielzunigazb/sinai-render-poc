@@ -63,12 +63,12 @@ def build(sc,A=None):
         if math.hypot(x-ALTAR[0],y-ALTAR[1])<3: continue
         inst(grass[i%4],cg,x,y,gz(x,y)-0.02,rng.uniform(0.6,1.5),rng.uniform(0,6.3))
     # ---- the altar of unhewn stones, the wood, the fire
-    ca=coll('altar'); stones=[AS.new_obj(f'as{i}',AS.make_boulder(1300+i,2),[m_lime]) for i in range(5)]; za=gz(*ALTAR)
+    ca=coll('altar'); m_alt=K3.limestone_mat('altar_stone',(0.44,0.41,0.36,1)); stones=[AS.new_obj(f'as{i}',AS.make_boulder(1300+i,1),[m_alt]) for i in range(5)]; za=gz(*ALTAR)
     for k,(x,y,z,s,rz) in enumerate(K3.make_altar(7)): inst(stones[k%5],ca,ALTAR[0]+x,ALTAR[1]+y,za+z,s,rz,1.25,1.0,0.75,0.1)
     import bmesh
     for k in range(9):
         bm=bmesh.new(); L=rng.uniform(1.4,1.9); bmesh.ops.create_cone(bm,cap_ends=True,segments=7,radius1=0.07,radius2=0.06,depth=L)
-        me=AS.new_obj(f'log{k}',bm,[m_wood]); ob=bpy.data.objects.new('log',me); ob.location=(ALTAR[0]+rng.normal()*0.15,ALTAR[1]+rng.normal()*0.12,za+1.20+(k//3)*0.12)
+        me=AS.new_obj(f'log{k}',bm,[m_wood]); ob=bpy.data.objects.new('log',me); ob.location=(ALTAR[0]+rng.normal()*0.15,ALTAR[1]+rng.normal()*0.12,za+0.98+(k//3)*0.12)
         ob.rotation_euler=(math.pi/2,0,(0.15 if k%2 else math.pi/2-0.15)+rng.normal()*0.2); ca.objects.link(ob)
     if A.get("smoke",1)>0:
       sm=S.volume_column("altar_smoke",ALTAR[0],ALTAR[1],za+1.15,50,13.0,1.0,base=0.012,color=(0.55,0.55,0.56,1),absorb=(0.42,0.42,0.43,1),shear=1.6,emit=((1.0,0.45,0.12,1),90.0,0.06),seed=5)
