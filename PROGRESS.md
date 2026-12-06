@@ -30,6 +30,13 @@ re-dispatch only those with `frames=`. Exposure changes for HD: cristo exp 0.0 -
 
 | station | pilot run | h1080 s/frame | v1280 s/frame | full run(s) | status |
 |---|---|---|---|---|---|
-| sinai | 47715283778 | | | | pilot |
-| eden | 47715285985 | | | | pilot |
-| venida | 47715287985 | | | | pilot |
+| sinai | 47715283778 | 306–333 | 140–165 | 47716528999 | rendering |
+| eden | 47715285985 | 198–211 | 124–149 | 47716515909 | rendering |
+| venida | 47715287985 | 756–996 @24spp | 487–499 @24spp | 47718343227 (16 spp, chunk_h 12) | rendering |
+| moriah | — | | | 47716522886 | rendering |
+| sion | — | | | 47716535715 | rendering |
+| templo | — | | | 47716542098 | rendering |
+| nehemias | — | | | 47716548690 | rendering |
+| cristo | — | | | 47716557074 | rendering |
+| pentecostes | — | | | 47716565877 | rendering |
+| nueva_jerusalen | — | | | 47716573665 | rendering |
