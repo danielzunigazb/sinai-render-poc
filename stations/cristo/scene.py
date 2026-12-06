@@ -27,7 +27,7 @@ def city_ad30(sc,gz,rng,A,lamp_strength=6.0,n_low=360,n_up=520,hole=lambda x,y:F
     # Herod's temple: enlarged platform with porticoes, the sanctuary (100 cubits high, white and gold) facing east
     px,py,pw,pd=10.0,10.0,140.0,170.0; zs=[gz(px+dx,py+dy) for dx in np.linspace(-pw/2,pw/2,7) for dy in np.linspace(-pd/2,pd/2,7)]; zp=max(zs)+1.0
     tb=bmesh.new(); J.box(tb,(px,py,zp-15),(pw,pd,30))
-    for (x,y,sx,sy) in ((px,py+pd/2-4,pw,8),(px,py-pd/2+4,pw,8),(px-pw/2+4,py,8,pd),(px+pw/2-4,py,8,pd)): J.box(tb,(x,y,zp+5),(sx,sy,10))
+    for (x,y,sx,sy) in ((px,py+pd/2-4.4,pw-0.8,8),(px,py-pd/2+4.4,pw-0.8,8),(px-pw/2+4.4,py,8,pd-17.6),(px+pw/2-4.4,py,8,pd-17.6)): J.box(tb,(x,y,zp+5),(sx,sy,10))   # inset 0.4 m: coplanar faces render black in Cycles
     J.box(tb,(px-10,py,zp+3),(70,50,6)); J.box(tb,(px-15,py,zp+20),(40,14,40)); J.box(tb,(px+8,py,zp+25),(8,30,50)); J.box(tb,(px-40,py+pd/2+12,zp+10),(40,30,40))  # courts, sanctuary, porch, Antonia
     J.link_bm(sc,'herod_temple',tb,m_fine)
     return dict(zp=zp,px=px,py=py,m_fine=m_fine)

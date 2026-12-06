@@ -32,11 +32,15 @@ def build(sc,A):
     # tongues as of fire resting over the house (stylised: twelve small flame lights and a faint fiery glow over the roof)
     for k in range(12):
         a=k/12*2*math.pi; J.point_light(sc,f'tongue{k}',(hx-1+3.2*math.cos(a),hy+2.8*math.sin(a),z1+10.6+0.3*math.sin(3*a)),float(A.get('tongue',600)),(1.0,0.5,0.15),size=0.25)
+    fl=bmesh.new()
+    from mathutils import Matrix as _M
+    for k in range(12):
+        a=k/12*2*math.pi; x,y,z=hx-1+3.2*math.cos(a),hy+2.8*math.sin(a),z1+10.0+0.3*math.sin(3*a)
+        bmesh.ops.create_cone(fl,cap_ends=True,segments=10,radius1=0.22,radius2=0.0,depth=0.9,matrix=_M.Translation((x,y,z+0.45)))
+        bmesh.ops.create_uvsphere(fl,u_segments=8,v_segments=6,radius=0.22,matrix=_M.Translation((x,y,z)))
+    J.link_bm(sc,'tongues',fl,J.emissive_mat('tongue_fire',(1.0,0.48,0.12,1),float(A.get('tongue_emit',40.0))))
     S.volume_column('fire_glow',hx-1,hy,z1+9.7,9,6,0.12,color=(1.0,0.7,0.4,1),absorb=(0.1,0.1,0.1,1),shear=0.0,emit=((1.0,0.5,0.16,1),float(A.get('glow',6.0)),0.8),base=0.3,seed=41)
-    # the rushing wind: a long low streak of lifted dust driven across the roofs toward the temple
-    if A.get('smoke',1)>0:
-        w=S.volume_column('wind_dust',hx+25,hy+12,z1+2,16,70,0.06,color=(0.78,0.72,0.62,1),absorb=(0.30,0.28,0.25,1),shear=3.0,base=0.4,seed=43)
-        w.rotation_euler=(0,math.radians(84),math.radians(20)); w.scale=(8,60,8)
+    # (the wind is not drawn as a volume: a rotated volume_column rendered as a hard dark slab — documented in README)
     # camera's foreground roof terrace with parapet
     cx,cy=CAM; zc=max(gz(cx+dx,cy+dy) for dx in (-6,6) for dy in (-6,6)); tb=bmesh.new(); J.box(tb,(cx,cy,zc-3),(12,12,12)); J.box(tb,(cx,cy+5.8,zc+3.5),(12,0.5,1.0))
     J.link_bm(sc,'terrace',tb,m_pl)
