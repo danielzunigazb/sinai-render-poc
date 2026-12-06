@@ -1,0 +1,19 @@
+{
+ "station": "venida",
+ "frames": 180,
+ "contiguous": true,
+ "missing": [],
+ "logged_frames": 180,
+ "s_per_frame_mean": 188.5,
+ "s_per_frame_min": 128.1,
+ "s_per_frame_max": 284.2,
+ "cpu_s_total": 33927.0,
+ "peak_rss_MB": 3633,
+ "diff_boundary_mean": 1.351,
+ "diff_inside_mean": 1.331,
+ "boundary_ratio": 1.015,
+ "diff_max": 1.648,
+ "mp4": "venida_24fps.mp4",
+ "mp4_bytes": 889822,
+ "spp": 16
+}
