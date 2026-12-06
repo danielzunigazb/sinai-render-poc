@@ -1,0 +1,43 @@
+{
+ "label": "desktop_cine_slow4g",
+ "url": "http://127.0.0.1:8080/?debug",
+ "cpu_throttle": 1,
+ "net": "slow4g",
+ "viewport": "1280x720",
+ "reduced": false,
+ "LCP_ms": 660,
+ "CLS": 0.0018,
+ "bytes_at_load_KB": 252,
+ "bytes_during_sweep_KB": 1258,
+ "requests": 85,
+ "scroll": {
+  "frames": 780,
+  "fps_mean": 60,
+  "p50_ms": 16.7,
+  "p95_ms": 16.7,
+  "p99_ms": 16.8,
+  "long_frames_over_33ms": 0,
+  "heapMB": 2
+ },
+ "player_final": {
+  "p": 0.11107549781453069,
+  "K": 0.11107698596243581,
+  "x": 71.9778869036584,
+  "shown": 72,
+  "cacheMiB": 63.3,
+  "blobMiB": 1.5,
+  "decoded": 32,
+  "blobs": 73,
+  "decodeMsAvg": 17.53,
+  "misses": 307,
+  "drawn": 385,
+  "variant": "webp960",
+  "fetchMBps": 0.01,
+  "initMs": 172
+ },
+ "player_cache_peak_MiB": 63.3,
+ "JSHeapUsedMB": 1.4,
+ "renderer_plus_gpu_RSS_MB": 317,
+ "errors": [],
+ "wall_s": 21.64
+}

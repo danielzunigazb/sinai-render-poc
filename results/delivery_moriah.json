@@ -1,0 +1,35 @@
+{
+ "station": "moriah",
+ "webp_960x540": {
+  "frames": 180,
+  "MB_total": 6.44,
+  "KB_avg": 34.9,
+  "encode_s_per_frame": 0.075
+ },
+ "avif_960x540": {
+  "frames": 180,
+  "MB_total": 4.43,
+  "KB_avg": 24.1,
+  "encode_s_per_frame": 0.209
+ },
+ "webp_1280x720_est": {
+  "hero_KB": 70.3,
+  "ratio_1280_vs_960": 1.54,
+  "MB_total_180_est": 9.94
+ },
+ "avif_1280x720_est": {
+  "hero_KB": 47.0,
+  "ratio_1280_vs_960": 1.59,
+  "MB_total_180_est": 7.06
+ },
+ "decoded_cache": {
+  "960x540": {
+   "MiB_per_frame": 1.98,
+   "frames_in_64MiB": 32
+  },
+  "1280x720": {
+   "MiB_per_frame": 3.52,
+   "frames_in_64MiB": 18
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "label": "desktop_cine",
+ "url": "http://127.0.0.1:8080/?debug",
+ "cpu_throttle": 1,
+ "net": "none",
+ "viewport": "1280x720",
+ "reduced": false,
+ "LCP_ms": 104,
+ "CLS": 0.0003,
+ "bytes_at_load_KB": 252,
+ "bytes_during_sweep_KB": 1094,
+ "requests": 85,
+ "scroll": {
+  "frames": 771,
+  "fps_mean": 59.3,
+  "p50_ms": 16.7,
+  "p95_ms": 16.8,
+  "p99_ms": 33.3,
+  "long_frames_over_33ms": 2,
+  "heapMB": 1.5
+ },
+ "player_final": {
+  "p": 0.11107549781453069,
+  "K": 0.11107550842000155,
+  "x": 71.976929456161,
+  "shown": 72,
+  "cacheMiB": 63.3,
+  "blobMiB": 1.5,
+  "decoded": 32,
+  "blobs": 73,
+  "decodeMsAvg": 37.04,
+  "misses": 4,
+  "drawn": 645,
+  "variant": "webp960",
+  "fetchMBps": 0.57,
+  "initMs": 5
+ },
+ "player_cache_peak_MiB": 63.3,
+ "JSHeapUsedMB": 1.8,
+ "renderer_plus_gpu_RSS_MB": 319,
+ "errors": [],
+ "wall_s": 20.672
+}

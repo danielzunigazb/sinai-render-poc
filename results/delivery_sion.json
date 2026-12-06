@@ -1,0 +1,35 @@
+{
+ "station": "sion",
+ "webp_960x540": {
+  "frames": 180,
+  "MB_total": 6.88,
+  "KB_avg": 37.3,
+  "encode_s_per_frame": 0.075
+ },
+ "avif_960x540": {
+  "frames": 180,
+  "MB_total": 4.85,
+  "KB_avg": 26.3,
+  "encode_s_per_frame": 0.175
+ },
+ "webp_1280x720_est": {
+  "hero_KB": 43.4,
+  "ratio_1280_vs_960": 1.5,
+  "MB_total_180_est": 10.29
+ },
+ "avif_1280x720_est": {
+  "hero_KB": 32.8,
+  "ratio_1280_vs_960": 1.48,
+  "MB_total_180_est": 7.2
+ },
+ "decoded_cache": {
+  "960x540": {
+   "MiB_per_frame": 1.98,
+   "frames_in_64MiB": 32
+  },
+  "1280x720": {
+   "MiB_per_frame": 3.52,
+   "frames_in_64MiB": 18
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "station": "templo",
+ "webp_960x540": {
+  "frames": 180,
+  "MB_total": 7.64,
+  "KB_avg": 41.4,
+  "encode_s_per_frame": 0.077
+ },
+ "avif_960x540": {
+  "frames": 180,
+  "MB_total": 5.07,
+  "KB_avg": 27.5,
+  "encode_s_per_frame": 0.18
+ },
+ "webp_1280x720_est": {
+  "hero_KB": 64.1,
+  "ratio_1280_vs_960": 1.48,
+  "MB_total_180_est": 11.32
+ },
+ "avif_1280x720_est": {
+  "hero_KB": 44.3,
+  "ratio_1280_vs_960": 1.53,
+  "MB_total_180_est": 7.78
+ },
+ "decoded_cache": {
+  "960x540": {
+   "MiB_per_frame": 1.98,
+   "frames_in_64MiB": 32
+  },
+  "1280x720": {
+   "MiB_per_frame": 3.52,
+   "frames_in_64MiB": 18
+  }
+ }
+}

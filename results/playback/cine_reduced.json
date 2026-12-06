@@ -1,0 +1,28 @@
+{
+ "label": "cine_reduced",
+ "url": "http://127.0.0.1:8080/?debug",
+ "cpu_throttle": 4,
+ "net": "none",
+ "viewport": "1280x720",
+ "reduced": true,
+ "LCP_ms": 172,
+ "CLS": 0.0005,
+ "bytes_at_load_KB": 252,
+ "bytes_during_sweep_KB": 1417,
+ "requests": 84,
+ "scroll": {
+  "frames": 611,
+  "fps_mean": 47,
+  "p50_ms": 16.7,
+  "p95_ms": 33.4,
+  "p99_ms": 50,
+  "long_frames_over_33ms": 36,
+  "heapMB": 1.2
+ },
+ "player_final": null,
+ "player_cache_peak_MiB": 0,
+ "JSHeapUsedMB": 1.2,
+ "renderer_plus_gpu_RSS_MB": 304,
+ "errors": [],
+ "wall_s": 20.245
+}

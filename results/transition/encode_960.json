@@ -1,0 +1,36 @@
+{
+ "unique_frames": 69,
+ "master_frames": 73,
+ "variants": {
+  "webp960": {
+   "frames": 69,
+   "bytes_total": 1450862,
+   "KB_avg": 20.5,
+   "encode_s_per_frame": 0.041
+  },
+  "avif960": {
+   "frames": 69,
+   "bytes_total": 1142627,
+   "KB_avg": 16.2,
+   "encode_s_per_frame": 0.116
+  },
+  "jpg960": {
+   "frames": 69,
+   "bytes_total": 3084979,
+   "KB_avg": 43.7,
+   "encode_s_per_frame": 0.016
+  },
+  "h264_intra": {
+   "frames": 73,
+   "bytes_total": 1196825,
+   "KB_avg": 16.0,
+   "encode_s": 0.7
+  },
+  "h264_gop12": {
+   "frames": 73,
+   "bytes_total": 779663,
+   "KB_avg": 10.4,
+   "encode_s": 0.8
+  }
+ }
+}

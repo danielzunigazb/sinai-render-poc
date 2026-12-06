@@ -1,0 +1,28 @@
+{
+ "label": "desktop_orig",
+ "url": "http://127.0.0.1:8080/orig.html",
+ "cpu_throttle": 1,
+ "net": "none",
+ "viewport": "1280x720",
+ "reduced": false,
+ "LCP_ms": 88,
+ "CLS": 0.0005,
+ "bytes_at_load_KB": 779,
+ "bytes_during_sweep_KB": 0,
+ "requests": 10,
+ "scroll": {
+  "frames": 99,
+  "fps_mean": 7.4,
+  "p50_ms": 133.3,
+  "p95_ms": 150.1,
+  "p99_ms": 216.6,
+  "long_frames_over_33ms": 99,
+  "heapMB": 26.9
+ },
+ "player_final": null,
+ "player_cache_peak_MiB": 0,
+ "JSHeapUsedMB": 14,
+ "renderer_plus_gpu_RSS_MB": 414,
+ "errors": [],
+ "wall_s": 23.892
+}
