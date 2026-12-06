@@ -1,3 +1,33 @@
 # sinai-render-poc
 Offline render proof of concept: procedural Sinai scene (Blender `bpy` + Cycles, CPU) along a camera path.
 Run: Actions → render-path → Run workflow. Terrain derived from public AWS Terrain Tiles (see LICENSES.md).
+
+## All stations (COREL cinematic, Phase II)
+Each station is `stations/<name>/` = `scene.py` (`build(scene, params)`), `params.json`, `keys.json` (key poses) → `camera_path.json`
+(180 poses, frame 0 = hero) on the shared code in `scripts/` (`core/`, `kits/`). Render one station on GitHub Actions (CPU, public repo, $0):
+```
+gh api -X POST repos/<owner>/sinai-render-poc/actions/workflows/render.yml/dispatches -f ref=main -f 'inputs[station]=templo' -f 'inputs[frames]=' -f 'inputs[res]=960x540' -f 'inputs[spp]=24'
+```
+20 jobs × 9 frames; artifacts `frames-<station>-<n>` → `all-frames-<station>`. Locally: `python scripts/render_station.py --station <name> --hero --res 1280x720 --spp 24 --out hero.png`.
+Verify a downloaded artifact: `python -I scripts/verify_station.py <dir> <station>`; delivery sizes: `python -I scripts/delivery.py <dir> <station> <out> [hero.png]`.
+Status and measurements: `PROGRESS.md` (resume from there).
+
+### Families and kits
+| family | kit | stations |
+|---|---|---|
+| Creation | `kits/garden.py` (K1: procedural valley + river, meadow, water) | 1 eden |
+| Promise & wilderness | `kits/judean_limestone.py` (K3), original Sinai pipeline (K2) | 2 moriah, 3 sinai (+tabernacle) |
+| Jerusalem through time | `kits/jerusalem.py` on the Moriah DEM (same frame; epochs share wall lines and city code) | 4 sion, 5 templo, 6 nehemias, 7 cristo, 8 pentecostes |
+| Eternity | `kits/sky.py` (K4: volumetric cloud deck, light column) | 9 venida, 10 nueva_jerusalen |
+
+### Decisions (taken autonomously, documented here)
+* Render budget kept at the proven 960x540 / 24 spp / 20×9 on Actions; 1280x720 used only for the local hero frames (2.4× cost on Actions).
+* Fixes of the Sinai weaknesses in the new stations: no spiky ridges (DEM or low-pass fractal only), grey/white smoke with
+  absorption instead of beige, real stone materials (ashlar, plaster) instead of cardboard, no black-block tents.
+* Station 7 is at first light (sun 2.5° below the horizon) instead of full night: night at 24 spp on CPU is noise-limited and the
+  empty crosses read as silhouettes against the dawn (John 20:1 "when it was yet dark").
+* Pentecost's "rushing wind" is not drawn: a rotated `volume_column` slab rendered as a hard dark box; dropped.
+* Coplanar faces render black in Cycles (shadow terminator): porticoes of Herod's platform are inset 0.4 m.
+* La Venida: a broad halo volume doubled the render time; dropped (only core light column + cloud deck).
+* Eden terrain is procedural and deterministic (no DEM download), rounded forms only.
+* New Jerusalem: no terrain; sun behind the camera (golden light on the city); emissive materials stand in for "the glory lightens it".
