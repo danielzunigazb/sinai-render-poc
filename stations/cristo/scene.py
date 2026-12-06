@@ -53,12 +53,17 @@ def build(sc,A):
     J.point_light(sc,'tomb_glow',(tx+0.8,ty,zt+1.2),float(A.get('tomb_glow',40.0)),(1.0,0.85,0.65),size=0.5)
     # garden: olive trees framing the foreground
     rng2=np.random.default_rng(31); m_bark=AS.principled('ob2',(0.13,0.11,0.09,1),0.9); m_cr=K3.crown_mat('oc2'); m_lf=AS.leaf_mat('ol2',[(0.16,0.18,0.12,1),(0.30,0.32,0.22,1)],0.25)
+    def sight(x,y):          # keep the view from the camera path to the crosses and to the tomb clear
+        for (ax,ay),(bx,by) in (((-485,72),GOLG),((-460,73),GOLG),((-485,72),TOMB)):
+            dx,dy=bx-ax,by-ay; t=max(0,min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)))
+            if t<0.97 and math.hypot(x-(ax+t*dx),y-(ay+t*dy))<6+10*t: return True
+        return False
     ol=[]
     for i in range(3):
         w,l,cr=K3.make_olive(2200+i,rng2.uniform(4.5,6.0)); ol.append([AS.new_obj(f'gw{i}',w,[m_bark]),AS.new_obj(f'gl{i}',l,[m_lf]),AS.new_obj(f'gc{i}',cr,[m_cr])])
     for i in range(60):
         x=rng2.uniform(-560,-440); y=rng2.uniform(0,160)
-        if (abs(y-73)<14 and x<-425) or math.hypot(x-tx,y-ty)<12 or math.hypot(x-GOLG[0],y-GOLG[1])<30: continue
+        if (abs(y-73)<14 and x<-425) or sight(x,y) or math.hypot(x-tx,y-ty)<12 or math.hypot(x-GOLG[0],y-GOLG[1])<30: continue
         s=rng2.uniform(0.9,1.3); rz=rng2.uniform(0,6.3)
         for me in ol[i%3]:
             ob=bpy.data.objects.new('g',me); ob.location=(x,y,gz(x,y)-0.15); ob.rotation_euler=(0,0,rz); ob.scale=(s,s,s); sc.collection.objects.link(ob)
