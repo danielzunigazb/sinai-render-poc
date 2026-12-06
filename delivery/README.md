@@ -1,5 +1,8 @@
 # COREL cinemático — assets listos para integrar (60 %: 6 de 10 estaciones)
 
+**Dónde están los frames:** rama `assets` de este repo (huérfana, sin historia de `main`): `git clone -b assets --single-branch <repo>` (~72 MB, 2193 archivos).
+En `main` sólo quedan los manifests y los pósters (`delivery/NN-estacion/`).
+
 Estaciones incluidas (180 frames cada una, verificadas: contiguas, sin costura entre jobs):
 `02-moriah`, `03-sinai`, `04-sion`, `05-templo`, `07-cristo`, `08-pentecostes`. Pendientes: `01-eden`, `06-nehemias`, `09-venida`, `10-nueva_jerusalen` (mismo formato, llegan en una segunda entrega).
 
