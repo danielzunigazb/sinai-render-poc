@@ -83,6 +83,8 @@ jobs:
           pattern: frames-*
           merge-multiple: true
           path: all
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Summary and preview video
         env:
           FPS: "24"
