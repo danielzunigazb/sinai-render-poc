@@ -98,6 +98,18 @@
    "avif_KB_avg": 19.1
   },
   {
+   "dir": "09-venida",
+   "station": "venida",
+   "corel_index": 9,
+   "progress_center": 0.8889,
+   "frames": 180,
+   "spp": 16,
+   "webp_MB": 3.32,
+   "avif_MB": 2.33,
+   "webp_KB_avg": 18.0,
+   "avif_KB_avg": 12.6
+  },
+  {
    "dir": "10-nueva_jerusalen",
    "station": "nueva_jerusalen",
    "corel_index": 10,
@@ -110,11 +122,9 @@
    "avif_KB_avg": 20.5
   }
  ],
- "pending": [
-  "09-venida"
- ],
+ "pending": [],
  "totals": {
-  "webp_MB": 50.57,
-  "avif_MB": 36.04
+  "webp_MB": 53.89,
+  "avif_MB": 38.37
  }
 }

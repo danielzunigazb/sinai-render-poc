@@ -1,7 +1,6 @@
-# COREL cinemático — assets listos para integrar (60 %: 6 de 10 estaciones)
+# COREL cinemático — assets listos para integrar (10 de 10 estaciones)
 
-Estaciones incluidas (180 frames cada una, verificadas: contiguas, sin costura entre jobs):
-`02-moriah`, `03-sinai`, `04-sion`, `05-templo`, `07-cristo`, `08-pentecostes`. Pendientes: `01-eden`, `06-nehemias`, `09-venida`, `10-nueva_jerusalen` (mismo formato, llegan en una segunda entrega).
+Estaciones incluidas (180 frames cada una, verificadas: contiguas, sin costura entre jobs): las 10 — `01-eden` … `10-nueva_jerusalen`. `09-venida` se renderizó a 16 spp (las demás a 24) por coste de volúmenes.
 
 ## Contenido de cada carpeta `NN-estacion/`
 | archivo | uso |
@@ -22,7 +21,7 @@ Estaciones incluidas (180 frames cada una, verificadas: contiguas, sin costura e
   con `centro_n = (n-1)/9` (`corel_progress_center` en el manifest) y suavizado `K += (p-K)(1-e^{-7dt})` (mismo que producción).
 
 ## Presupuestos medidos (para dimensionar)
-* Peso por estación: WebP 1,3–7,6 MB, AVIF 1,2–5,1 MB (180 frames). Total de estas 6: WebP 33,67 MB, AVIF 23,9 MB.
+* Peso por estación: ver `index.json` (WebP 1,3–8,8 MB, AVIF 1,2–5,9 MB por 180 frames).
 * Caché decodificada: 960x540x4 = 1,98 MiB/frame → **32 frames caben en 64 MiB**. El reproductor de referencia se mantuvo en 63,3 MiB.
 * Ancho de banda: recorrer una estación entera en ~5 s pide ~1,3 MB (~2 Mbps). En 4G lenta (1,6 Mbps) no alcanza: usar AVIF,
   precargar desde la sección anterior o saltar frames (stride 2) en conexiones lentas.
@@ -34,4 +33,5 @@ Estaciones incluidas (180 frames cada una, verificadas: contiguas, sin costura e
 ## Defectos conocidos (para no sorprenderse)
 moriah: piedras del altar claras, humo liso · sinai: crestas puntiagudas, humo beige, tiendas de bloque (pipeline original) ·
 sion: casas uniformes, la tienda del Arca no se lee · templo: la nube de gloria parece vapor, casa = caja, poco paralaje ·
-cristo: primer plano muy oscuro, sin lámparas visibles · pentecostes: casas en bloque, lenguas de fuego estilizadas.
+cristo: primer plano muy oscuro, sin lámparas visibles · pentecostes: casas en bloque, lenguas de fuego estilizadas ·
+eden: pasto repetitivo, una colina lejana beige · nehemias: casas muy blancas, ruinas parecen casas bajas · venida: la columna de luz parece un haz blanco delgado · nueva_jerusalen: torres en bloque, muro plano, el centro satura.
