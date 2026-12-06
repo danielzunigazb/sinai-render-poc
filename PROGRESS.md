@@ -9,7 +9,7 @@ Jerusalem through time (K3 limestone, same DEM/frame as Moriah) · Eternity (K4 
 | 3 | sinai (+tabernacle) | done (original pipeline) | | run #2 | 180 | 68.9 | 15m49s | all-frames | see README of the original: spiky ridgeline, beige smoke, block tents |
 | 4 | sion | **rendered** | heroes/sion_1280x720.jpg (44–57 s @16spp local) | 47687570227 | 180/180 contiguous | 55.3 (36.7–95.6) | 24m07s (incl. queue behind pilots) | all-frames-sion; MP4 2.2 MB | houses uniform boxes; Ark tent not legible; ratio 1.002 |
 | 5 | templo | **rendered** | heroes/templo_1280x720.jpg (85.8 s @24spp local) | 47688653682 | 180/180 contiguous | 60.0 (37.3–106.2) | 14m00s | all-frames-templo; MP4 1.9 MB | glory cloud reads as steam; house a plain box; far olives 'lollipops'; little parallax; ratio 0.97 |
-| 6 | nehemias | built, full run queued | heroes/nehemias_1280x720.jpg (95 s local) | pilot 47687579558 ok (68.8/53.7 s) | | | | | white houses; ruins read as low houses; tight end framing |
+| 6 | nehemias | run 1 rendered; **re-render queued** (olive crossed the lens ~f144; corridor widened) | heroes/nehemias_1280x720.jpg (95 s local) | 47688956859 (run 1) | 180/180 contiguous | 66.1 (41.4–132.2) | 30m34s (shared slots) | all-frames-nehemias (run 1) | white houses; ruins read as low houses; ratio 0.985 |
 | 7 | cristo | built, full run re-dispatched (sightline fix) | heroes/cristo_1280x720.jpg (41 s local) | pilot 47687581621 ok (41.6/38.0 s); first full run cancelled (tree hid crosses) | | | | | knoll smooth; very dark foreground; no visible lamps |
 | 8 | pentecostes | built, full run queued | heroes/pentecostes_1280x720.jpg (81 s local) | pilot 47687583958 ok (63.5/48.2 s) | | | | | blocky houses; stylised tongues of fire; wind not drawn |
 | 9 | la-venida | built, pilot queued | heroes/venida_1280x720.jpg (333 s local: volumes) | | | | | | light column reads as a thin white shaft; most expensive station |
@@ -17,3 +17,7 @@ Jerusalem through time (K3 limestone, same DEM/frame as Moriah) · Eternity (K4 
 
 ## Verification method
 `python -I scripts/verify_station.py <unzipped all-frames dir> <station>` → results/verify_<station>.json (contiguity, s/frame from frames_log, peak RSS, 24 fps MP4, chunk-boundary vs inside-chunk mean abs diff; ratio ≈1 = no seam between jobs).
+
+
+## Lesson
+Pilots at frames 0 and 179 do not catch objects crossing the lens mid-path (Nehemias run 1). Before every full run: `scripts/path_sweep.sh <station>` (10 frames, 320x180, 4 spp, ~2 min locally).
