@@ -1,0 +1,18 @@
+{
+ "station": "sinai",
+ "frames": 180,
+ "contiguous": true,
+ "missing": [],
+ "logged_frames": 180,
+ "s_per_frame_mean": 68.9,
+ "s_per_frame_min": 41.4,
+ "s_per_frame_max": 129.5,
+ "cpu_s_total": 12400.0,
+ "peak_rss_MB": 0,
+ "diff_boundary_mean": 4.731,
+ "diff_inside_mean": 4.641,
+ "boundary_ratio": 1.019,
+ "diff_max": 9.457,
+ "mp4": "sinai_24fps.mp4",
+ "mp4_bytes": 2301551
+}
