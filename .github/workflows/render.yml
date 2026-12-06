@@ -1,7 +1,11 @@
 name: render-path
+run-name: render ${{ inputs.station }} ${{ inputs.frames }} ${{ inputs.res }} ${{ inputs.spp }}spp
 on:
   workflow_dispatch:
     inputs:
+      station:
+        description: "Station folder under stations/ (sinai uses the original scripts/scene_build.py)"
+        default: "sinai"
       frames:
         description: "Frames to render (e.g. 0,90 or 0-179). Empty = all 180 split into 20 parallel jobs"
         default: ""
@@ -57,11 +61,17 @@ jobs:
           FRAMES: ${{ matrix.frames }}
           RES: ${{ inputs.res }}
           SPP: ${{ inputs.spp }}
+          STATION: ${{ inputs.station }}
         run: |
           mkdir -p out
-          python scripts/measure.py out/metrics_${{ matrix.id }}.json -- python scripts/scene_build.py -- \
-            --device CPU --path data/camera_path_sinai.json --frames "$FRAMES" --outdir out \
-            --res "$RES" --spp "$SPP" --sun_rot -82 --sun_el 10 --exp -3.3 --cirrus 0.5
+          if [ "$STATION" = "sinai" ]; then
+            python scripts/measure.py out/metrics_${{ matrix.id }}.json -- python scripts/scene_build.py -- \
+              --device CPU --path data/camera_path_sinai.json --frames "$FRAMES" --outdir out \
+              --res "$RES" --spp "$SPP" --sun_rot -82 --sun_el 10 --exp -3.3 --cirrus 0.5
+          else
+            python scripts/measure.py out/metrics_${{ matrix.id }}.json -- python scripts/render_station.py \
+              --station "$STATION" --frames "$FRAMES" --outdir out --res "$RES" --spp "$SPP"
+          fi
       - name: Unique log name
         if: always()
         run: |
@@ -69,7 +79,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: frames-${{ matrix.id }}
+          name: frames-${{ inputs.station }}-${{ matrix.id }}
           path: out/
           if-no-files-found: warn
   collect:
@@ -80,7 +90,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: frames-*
+          pattern: frames-${{ inputs.station }}-*
           merge-multiple: true
           path: all
       - name: Install ffmpeg
@@ -105,6 +115,6 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         with:
-          name: all-frames
+          name: all-frames-${{ inputs.station }}
           path: all/
           if-no-files-found: error
