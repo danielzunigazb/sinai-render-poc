@@ -1,0 +1,61 @@
+{
+ "station": "sinai",
+ "corel_index": 3,
+ "corel_progress_center": 0.2222,
+ "frames": 180,
+ "hero_frame": 0,
+ "fps_nominal": 24,
+ "semantics": "frame 0 = station rest pose (hero composition); frames 1..179 = slow camera move away from the rest pose (arc-length, eased); scroll-scrubbed, bidirectional",
+ "variants": {
+  "webp960": {
+   "dir": "webp960",
+   "ext": "webp",
+   "w": 960,
+   "h": 540,
+   "pattern": "webp960/f_{000}.webp",
+   "bytes_total": 6778282,
+   "KB_avg": 36.8,
+   "KB_max": 44.5
+  },
+  "avif960": {
+   "dir": "avif960",
+   "ext": "avif",
+   "w": 960,
+   "h": 540,
+   "pattern": "avif960/f_{000}.avif",
+   "bytes_total": 4786955,
+   "KB_avg": 26.0,
+   "KB_max": 29.8
+  }
+ },
+ "posters": {
+  "webp": {
+   "file": "poster_1280.webp",
+   "KB": 49.7
+  },
+  "avif": {
+   "file": "poster_1280.avif",
+   "KB": 35.6
+  },
+  "jpg": {
+   "file": "poster_1280.jpg",
+   "KB": 91.3
+  }
+ },
+ "poster_source_width": 960,
+ "preview": "preview_24fps.mp4",
+ "decoded_cache": {
+  "MiB_per_frame_960": 1.98,
+  "frames_in_64MiB_960": 32
+ },
+ "render": {
+  "res": "960x540",
+  "spp": 24,
+  "s_per_frame_mean": 68.9,
+  "boundary_ratio": 1.019
+ },
+ "checksum_sha1_first_last": [
+  "d437f11421d4",
+  "9609fa12ff29"
+ ]
+}
