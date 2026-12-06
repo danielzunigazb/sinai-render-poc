@@ -1,0 +1,18 @@
+{
+ "station": "templo",
+ "frames": 180,
+ "contiguous": true,
+ "missing": [],
+ "logged_frames": 180,
+ "s_per_frame_mean": 60.0,
+ "s_per_frame_min": 37.3,
+ "s_per_frame_max": 106.2,
+ "cpu_s_total": 10794.0,
+ "peak_rss_MB": 3981,
+ "diff_boundary_mean": 2.523,
+ "diff_inside_mean": 2.603,
+ "boundary_ratio": 0.969,
+ "diff_max": 6.437,
+ "mp4": "templo_24fps.mp4",
+ "mp4_bytes": 1887992
+}

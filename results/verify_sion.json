@@ -1,0 +1,18 @@
+{
+ "station": "sion",
+ "frames": 180,
+ "contiguous": true,
+ "missing": [],
+ "logged_frames": 180,
+ "s_per_frame_mean": 55.3,
+ "s_per_frame_min": 36.7,
+ "s_per_frame_max": 95.6,
+ "cpu_s_total": 9959.0,
+ "peak_rss_MB": 3860,
+ "diff_boundary_mean": 3.657,
+ "diff_inside_mean": 3.65,
+ "boundary_ratio": 1.002,
+ "diff_max": 6.633,
+ "mp4": "sion_24fps.mp4",
+ "mp4_bytes": 2163716
+}
