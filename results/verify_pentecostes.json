@@ -1,0 +1,18 @@
+{
+ "station": "pentecostes",
+ "frames": 180,
+ "contiguous": true,
+ "missing": [],
+ "logged_frames": 180,
+ "s_per_frame_mean": 63.4,
+ "s_per_frame_min": 39.4,
+ "s_per_frame_max": 95.3,
+ "cpu_s_total": 11417.0,
+ "peak_rss_MB": 3634,
+ "diff_boundary_mean": 1.915,
+ "diff_inside_mean": 1.878,
+ "boundary_ratio": 1.019,
+ "diff_max": 2.553,
+ "mp4": "pentecostes_24fps.mp4",
+ "mp4_bytes": 1250943
+}

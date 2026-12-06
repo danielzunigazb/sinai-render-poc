@@ -1,0 +1,18 @@
+{
+ "station": "cristo",
+ "frames": 180,
+ "contiguous": true,
+ "missing": [],
+ "logged_frames": 180,
+ "s_per_frame_mean": 34.1,
+ "s_per_frame_min": 22.6,
+ "s_per_frame_max": 51.7,
+ "cpu_s_total": 6141.0,
+ "peak_rss_MB": 3926,
+ "diff_boundary_mean": 0.453,
+ "diff_inside_mean": 0.44,
+ "boundary_ratio": 1.031,
+ "diff_max": 0.581,
+ "mp4": "cristo_24fps.mp4",
+ "mp4_bytes": 412158
+}

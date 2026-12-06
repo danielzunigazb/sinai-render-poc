@@ -10,9 +10,9 @@ Jerusalem through time (K3 limestone, same DEM/frame as Moriah) · Eternity (K4 
 | 4 | sion | **rendered** | heroes/sion_1280x720.jpg (44–57 s @16spp local) | 47687570227 | 180/180 contiguous | 55.3 (36.7–95.6) | 24m07s (incl. queue behind pilots) | all-frames-sion; MP4 2.2 MB | houses uniform boxes; Ark tent not legible; ratio 1.002 |
 | 5 | templo | **rendered** | heroes/templo_1280x720.jpg (85.8 s @24spp local) | 47688653682 | 180/180 contiguous | 60.0 (37.3–106.2) | 14m00s | all-frames-templo; MP4 1.9 MB | glory cloud reads as steam; house a plain box; far olives 'lollipops'; little parallax; ratio 0.97 |
 | 6 | nehemias | run 1 rendered; **re-render queued** (olive crossed the lens ~f144; corridor widened) | heroes/nehemias_1280x720.jpg (95 s local) | 47688956859 (run 1) | 180/180 contiguous | 66.1 (41.4–132.2) | 30m34s (shared slots) | all-frames-nehemias (run 1) | white houses; ruins read as low houses; ratio 0.985 |
-| 7 | cristo | built, full run re-dispatched (sightline fix) | heroes/cristo_1280x720.jpg (41 s local) | pilot 47687581621 ok (41.6/38.0 s); first full run cancelled (tree hid crosses) | | | | | knoll smooth; very dark foreground; no visible lamps |
-| 8 | pentecostes | built, full run queued | heroes/pentecostes_1280x720.jpg (81 s local) | pilot 47687583958 ok (63.5/48.2 s) | | | | | blocky houses; stylised tongues of fire; wind not drawn |
-| 9 | la-venida | built, pilot queued | heroes/venida_1280x720.jpg (333 s local: volumes) | | | | | | light column reads as a thin white shaft; most expensive station |
+| 7 | cristo | **rendered** | heroes/cristo_1280x720.jpg (41 s local) | 47690358389 | 180/180 contiguous | 34.1 (22.6–51.7) | 34m14s (shared slots) | all-frames-cristo; MP4 0.4 MB | knoll smooth; very dark foreground; no visible lamps; ratio 1.03 |
+| 8 | pentecostes | **rendered** | heroes/pentecostes_1280x720.jpg (81 s local) | 47688962721 | 180/180 contiguous | 63.4 (39.4–95.3) | 46m49s (shared slots) | all-frames-pentecostes; MP4 1.3 MB | blocky houses; stylised tongues of fire; wind not drawn; ratio 1.02 |
+| 9 | la-venida | pilot ok (325.8/398.5 s/frame @24spp!) → full run at **16 spp** queued | heroes/venida_1280x720.jpg (333 s local: volumes) | pilot 47688973437 | | | | | light column reads as a thin white shaft; ~6× the cost of other stations |
 | 10 | nueva-jerusalen | built, pilot queued | heroes/nueva_jerusalen_1280x720.jpg (37 s local) | | | | | | blocky towers; flat wall band; centre clips |
 
 ## Verification method
