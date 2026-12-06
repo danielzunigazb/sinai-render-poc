@@ -11,17 +11,19 @@ sys.path.insert(0,os.path.join(ROOT,'stations')); from sion.scene import CITY, i
 from templo.scene import MOUNT, PLAT, in_mount
 def build(sc,A):
     A={**A,'focus':(120.0,-250.0),'radius':650.0}
-    keep=lambda x,y: inside(x,y) or in_mount(x,y) or (190<x<300 and -470<y<-300)
+    def corridor(x,y):
+        t=max(0.0,min(1.0,((x-240)*(-30)+(y+410)*72)/(30*30+72*72))); return math.hypot(x-(240-30*t),y-(-410+72*t))<3.0
+    keep=lambda x,y: inside(x,y) or in_mount(x,y) or corridor(x,y)
     gz,nz,rng,M=J.landscape(sc,A,keepout=keep,trees=180,shrubs=7000,stones=2600,season=A.get('season','autumn'),grass_box=(200,300,-470,-300,9000))
     m_old=J.ashlar_mat('old_wall',(0.55,0.51,0.44,1),course=0.8,block=1.6,weather=0.95)
     m_new=J.ashlar_mat('new_wall',(0.78,0.73,0.62,1),course=0.8,block=1.6,weather=0.15)
     m_fine=J.ashlar_mat('temple2',(0.68,0.63,0.53,1),course=0.9,block=2.0,weather=0.5)
     m_dark=AS.principled('opening',(0.02,0.018,0.015,1),0.95); m_char=AS.principled('charred',(0.025,0.02,0.018,1),0.9)
     m_wood=AS.principled('scaffold',(0.30,0.22,0.14,1),0.85)
-    mats=dict(wall=J.plaster_mat('house_stone',(0.62,0.57,0.48,1)),roof=J.plaster_mat('roof_clay',(0.48,0.40,0.32,1)),dark=m_dark)
+    mats=dict(wall=J.plaster_mat('house_stone',(0.54,0.49,0.41,1)),roof=J.plaster_mat('roof_clay',(0.48,0.40,0.32,1)),dark=m_dark)
     ruinm=dict(wall=J.plaster_mat('ruin_stone',(0.52,0.48,0.41,1)),roof=J.plaster_mat('ruin_top',(0.50,0.46,0.40,1)),dark=m_dark)
     # which reaches are rebuilt: smooth noise along the wall + the reaches nearest the camera alternate (Neh 3: each family its section)
-    def rebuilt(x,y): return math.sin(x*0.045+1.3)*math.cos(y*0.031-0.4)+0.35*math.sin((x+y)*0.11)>0.05
+    def rebuilt(x,y): return math.sin(x*0.045+1.3)*math.cos(y*0.031-0.4)+0.35*math.sin((x+y)*0.11)>0.35
     def h_old(x,y):
         if rebuilt(x,y): return 0.0
         return max(0.0,0.18+0.30*(0.5+0.5*math.sin(x*0.37+y*0.21))+0.12*math.sin(x*1.3-y*0.9))
@@ -43,7 +45,7 @@ def build(sc,A):
                 t=(i+0.5)/int(L/1.2); x=x0+(x1-x0)*t; y=y0+(y1-y0)*t; prev=rebuilt(x-(x1-x0)/L*3,y-(y1-y0)/L*3)
                 if not rebuilt(x,y):
                     for k in range(3):
-                        d=rng.uniform(-1.5,5.5)*(1 if rng.random()<0.75 else -1); xx,yy=x+nx*d,y+ny*d
+                        d=rng.uniform(-1.5,5.5+10*rng.random()**3)*(1 if rng.random()<0.8 else -1); xx,yy=x+nx*d,y+ny*d
                         s=rng.uniform(0.35,0.9); inst(blocks[rng.integers(5)],xx,yy,gz(xx,yy)-0.2*s,s,rng.uniform(0,6.3),1.3,1.0,0.7)
                 elif prev!=rebuilt(x,y) or rng.random()<0.025:     # work front: scaffold + pile of fresh-cut blocks
                     g0=gz(x,y)
