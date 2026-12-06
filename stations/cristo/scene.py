@@ -58,7 +58,7 @@ def build(sc,A):
         w,l,cr=K3.make_olive(2200+i,rng2.uniform(4.5,6.0)); ol.append([AS.new_obj(f'gw{i}',w,[m_bark]),AS.new_obj(f'gl{i}',l,[m_lf]),AS.new_obj(f'gc{i}',cr,[m_cr])])
     for i in range(60):
         x=rng2.uniform(-560,-440); y=rng2.uniform(0,160)
-        if (abs(y-72)<14 and x<-455) or math.hypot(x-tx,y-ty)<12 or math.hypot(x-GOLG[0],y-GOLG[1])<30: continue
+        if (abs(y-73)<14 and x<-425) or math.hypot(x-tx,y-ty)<12 or math.hypot(x-GOLG[0],y-GOLG[1])<30: continue
         s=rng2.uniform(0.9,1.3); rz=rng2.uniform(0,6.3)
         for me in ol[i%3]:
             ob=bpy.data.objects.new('g',me); ob.location=(x,y,gz(x,y)-0.15); ob.rotation_euler=(0,0,rz); ob.scale=(s,s,s); sc.collection.objects.link(ob)
