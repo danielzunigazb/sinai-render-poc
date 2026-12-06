@@ -14,7 +14,7 @@ for p in sorted(glob.glob(os.path.join(src, 'frame_*.png'))):
     k = int(re.search(r'frame_(\d+)\.png$', p).group(1)); im = Image.open(p)
     assert im.size == SIZE, (p, im.size, SIZE)
     im = im.convert('RGB'); r = {}
-    for ext, kw in (('webp', dict(format='WEBP', quality=75, method=4)), ('avif', dict(format='AVIF', quality=50, speed=6))):
+    for ext, kw in (('webp', dict(format='WEBP', quality=75, method=6)), ('avif', dict(format='AVIF', quality=50, speed=6))):
         fp = os.path.join(out, var, f'f_{k:03d}.{ext}'); im.save(fp, **kw); r[ext] = os.path.getsize(fp)
     d = os.path.join(src, f'depth_{k:04d}.png')
     if os.path.exists(d):
