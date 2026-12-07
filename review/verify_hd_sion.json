@@ -1,0 +1,27 @@
+{
+ "station": "sion",
+ "h1080": {
+  "diff_mean": 0.01216,
+  "diff_max": 0.01589,
+  "diff_max_at": 124,
+  "boundary_ratio": 1.034,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.463,
+   0.443
+  ],
+  "review_mp4": "sion_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.01384,
+  "diff_max": 0.01999,
+  "diff_max_at": 238,
+  "boundary_ratio": 0.987,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.505,
+   0.458
+  ],
+  "review_mp4": "sion_v1280_review_24fps.mp4"
+ }
+}

@@ -17,6 +17,11 @@
    "corel_index": 3
   },
   {
+   "dir": "04-sion",
+   "station": "sion",
+   "corel_index": 4
+  },
+  {
    "dir": "05-templo",
    "station": "templo",
    "corel_index": 5
