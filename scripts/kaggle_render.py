@@ -19,7 +19,7 @@ def sh(c, check=True):
 log(sh('nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv', check=False))
 sh('apt-get update -qq && apt-get install -y -qq libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 > /dev/null', check=False)
 sh('curl -LsSf https://astral.sh/uv/install.sh | sh')
-UV = os.path.expanduser('~/.local/bin/uv'); PY = f'{TMP}/venv/bin/python'; REPO = f'{TMP}/repo'
+UV = shutil.which('uv') or os.path.expanduser('~/.local/bin/uv'); PY = f'{TMP}/venv/bin/python'; REPO = f'{TMP}/repo'
 sh(f'{UV} python install 3.13 && {UV} venv -q -p 3.13 {TMP}/venv')
 sh(f'rm -rf {REPO} && git clone -q --depth 1 {REPO_URL} {REPO}')
 sh(f'{UV} pip install -q -p {PY} -r {REPO}/requirements.txt')
