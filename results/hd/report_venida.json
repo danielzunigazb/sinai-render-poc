@@ -1,0 +1,53 @@
+{
+ "station": "venida",
+ "dir": "09-venida",
+ "variants": {
+  "h1080": {
+   "webp": {
+    "MB": 10.72,
+    "KB_mean": 43.6,
+    "KB_max": 45.1,
+    "KB_median": 43.9
+   },
+   "avif": {
+    "MB": 7.55,
+    "KB_mean": 30.7,
+    "KB_max": 31.5,
+    "KB_median": 30.8
+   },
+   "s_per_frame": {
+    "n": 232,
+    "mean": 761.2,
+    "min": 579.1,
+    "max": 1078.9,
+    "cpu_h": 49.06
+   }
+  },
+  "v1280": {
+   "webp": {
+    "MB": 6.62,
+    "KB_mean": 27.0,
+    "KB_max": 34.7,
+    "KB_median": 24.9
+   },
+   "avif": {
+    "MB": 5.12,
+    "KB_mean": 20.8,
+    "KB_max": 27.1,
+    "KB_median": 19.9
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 266.0,
+    "min": 181.6,
+    "max": 351.8,
+    "cpu_h": 17.74
+   }
+  }
+ },
+ "depth_MB": {
+  "depth": 6.64,
+  "depth-v": 1.61
+ },
+ "errors": []
+}
