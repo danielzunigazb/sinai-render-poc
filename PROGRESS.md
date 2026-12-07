@@ -35,7 +35,7 @@ re-dispatch only those with `frames=`. Exposure changes for HD: cristo exp 0.0 -
 | venida | 47715287985 (CPU) | 756–996 @24spp | 487–499 @24spp | Actions 47730426904 (16 spp, chunk_h 12). A Kaggle session was started then lost (Kaggle allows ONE GPU session; pushing a 2nd cancelled it, no output) | rendering (Actions) |
 | moriah | — | 199.1 (120.4–267.5) | 98.5 (60.0–157.0) | 47716522886 | **published** assets-hd b37f02b (webp h1080 137.4 KB/frame, v1280 64.4; ratio 1.032/1.039) |
 | sion | — | 226.2 (144.0–305.9) | 92.3 (63.8–141.9) | first: 47716535715; re-render: 47764234068 | **re-rendering**: published cde743a had vertical judder over terraces (path z smoothed, d73307b); will be replaced |
-| templo | — | 251.8 (149.3–321.9) | 101.8 (68.2–150.6) | HD: Templo (re-render with smoothed camera height) | **published** assets-hd 1eae344 (webp h1080 118.4 KB/frame, v1280 50.3; ratio 1.045/1.027) |
+| templo | — | 251.8 (149.3–321.9) | 101.8 (68.2–150.6) | first: 47716542098 (rejected: vertical judder); re-render: 47764221038 (smoothed z) | **published** assets-hd 1eae344 (webp h1080 118.4 KB/frame, v1280 50.3; ratio 1.045/1.027) |
 | nehemias | — | | | 47764244733 (first run cancelled before the z fix) | queued (smoothed z) |
 | cristo | — | 127.0 (85.2–173.5) | 84.9 (51.7–103.6) | Actions run 47716557074 (20/20 jobs, CPU, 24 spp) | **published** assets-hd cbcf8f4 (webp h1080 27.3 KB/frame, v1280 9.4; ratio 1.021/1.026) |
 | pentecostes | — | 16.7 (12.1–291.1) | 6.0 (3.9–24.7) | Kaggle T4x2 kernel corel-hd-pentecostes (GPU, 24 spp, 1.19 h) | **published** assets-hd a20f39e (webp h1080 66.4 KB/frame, v1280 25.5; ratio 1.015/1.011) |
