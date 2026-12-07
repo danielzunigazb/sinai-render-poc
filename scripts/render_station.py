@@ -25,6 +25,9 @@ for kv in filter(None,a.set.split(',')): k,v=kv.split('='); params[k]=float(v)
 mod=__import__(f'stations.{a.station}.scene',fromlist=['build'])
 t0=time.time(); sc=S.reset(); E=mod.build(sc,params); cam=S.camera(sc); tb=time.time()-t0
 S.render_settings(sc,tuple(map(int,a.res.split('x'))),a.spp,E['A']['exp'],a.threshold,depth=a.depth)
+if 'volume_step_rate' in params: sc.cycles.volume_step_rate=float(params['volume_step_rate'])   # optional per-station overrides
+if 'volume_biased' in params: sc.cycles.volume_biased=bool(params['volume_biased'])
+if 'volume_guiding' in params: sc.cycles.use_volume_guiding=bool(params['volume_guiding'])
 import devices; DEV=devices.select(sc,a.device); sc.cycles.denoiser='OPENIMAGEDENOISE'; print('DEVICE',DEV,flush=True)   # same denoiser on CPU and GPU
 sc.render.use_persistent_data=True; sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_depth='16'
 print('BUILD_SECONDS',round(tb,1),flush=True)
