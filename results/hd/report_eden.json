@@ -1,0 +1,53 @@
+{
+ "station": "eden",
+ "dir": "01-eden",
+ "variants": {
+  "h1080": {
+   "webp": {
+    "MB": 41.99,
+    "KB_mean": 170.8,
+    "KB_max": 192.4,
+    "KB_median": 171.6
+   },
+   "avif": {
+    "MB": 28.06,
+    "KB_mean": 114.2,
+    "KB_max": 124.2,
+    "KB_median": 114.9
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 267.7,
+    "min": 186.8,
+    "max": 364.7,
+    "cpu_h": 17.85
+   }
+  },
+  "v1280": {
+   "webp": {
+    "MB": 17.44,
+    "KB_mean": 70.9,
+    "KB_max": 84.1,
+    "KB_median": 74.1
+   },
+   "avif": {
+    "MB": 11.89,
+    "KB_mean": 48.4,
+    "KB_max": 53.7,
+    "KB_median": 50.1
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 102.1,
+    "min": 74.3,
+    "max": 152.0,
+    "cpu_h": 6.8
+   }
+  }
+ },
+ "depth_MB": {
+  "depth": 6.53,
+  "depth-v": 2.38
+ },
+ "errors": []
+}
