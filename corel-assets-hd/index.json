@@ -1,0 +1,10 @@
+{
+ "version": "hd-v1",
+ "stations": [
+  {
+   "dir": "01-eden",
+   "station": "eden",
+   "corel_index": 1
+  }
+ ]
+}
