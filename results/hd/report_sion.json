@@ -1,0 +1,53 @@
+{
+ "station": "sion",
+ "dir": "04-sion",
+ "variants": {
+  "h1080": {
+   "webp": {
+    "MB": 28.08,
+    "KB_mean": 114.3,
+    "KB_max": 120.0,
+    "KB_median": 113.2
+   },
+   "avif": {
+    "MB": 20.53,
+    "KB_mean": 83.5,
+    "KB_max": 86.8,
+    "KB_median": 83.1
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 226.2,
+    "min": 144.0,
+    "max": 305.9,
+    "cpu_h": 15.08
+   }
+  },
+  "v1280": {
+   "webp": {
+    "MB": 10.4,
+    "KB_mean": 42.3,
+    "KB_max": 59.5,
+    "KB_median": 39.3
+   },
+   "avif": {
+    "MB": 8.1,
+    "KB_mean": 33.0,
+    "KB_max": 41.8,
+    "KB_median": 31.9
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 92.3,
+    "min": 63.8,
+    "max": 141.9,
+    "cpu_h": 6.15
+   }
+  }
+ },
+ "depth_MB": {
+  "depth": 2.36,
+  "depth-v": 1.15
+ },
+ "errors": []
+}

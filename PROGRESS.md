@@ -34,7 +34,7 @@ re-dispatch only those with `frames=`. Exposure changes for HD: cristo exp 0.0 -
 | eden | 47715285985 | 267.7 (187–365) | 102.1 (74–152) | 47716515909 | **published** assets-hd 4bc6435 (webp h1080 170.8 KB/frame, v1280 70.9; ratio 1.007/1.033) |
 | venida | 47715287985 (CPU) | 756–996 @24spp | 487–499 @24spp | Actions 47730426904 (16 spp, chunk_h 12). A Kaggle session was started then lost (Kaggle allows ONE GPU session; pushing a 2nd cancelled it, no output) | rendering (Actions) |
 | moriah | — | 199.1 (120.4–267.5) | 98.5 (60.0–157.0) | 47716522886 | **published** assets-hd b37f02b (webp h1080 137.4 KB/frame, v1280 64.4; ratio 1.032/1.039) |
-| sion | — | | | 47716535715 | rendering |
+| sion | — | 226.2 (144.0–305.9) | 92.3 (63.8–141.9) | Actions run 47716535715 (20/20 jobs, CPU, 24 spp) | **published** assets-hd cde743a (webp h1080 114.3 KB/frame, v1280 42.3; ratio 1.026/1.032) |
 | templo | — | | | 47716542098 | rendering |
 | nehemias | — | | | 47716548690 | rendering |
 | cristo | — | | | 47716557074 | rendering |
