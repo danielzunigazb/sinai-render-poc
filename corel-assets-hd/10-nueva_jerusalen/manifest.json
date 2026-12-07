@@ -1,0 +1,11 @@
+{
+ "station": "nueva_jerusalen",
+ "corel_index": 10,
+ "frames": 240,
+ "hero_frame": 0,
+ "variants": [
+  "h1080",
+  "v1280"
+ ],
+ "depth": true
+}
