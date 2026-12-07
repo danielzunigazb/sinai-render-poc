@@ -1,0 +1,27 @@
+{
+ "station": "eden",
+ "h1080": {
+  "diff_mean": 0.03498,
+  "diff_max": 0.04267,
+  "diff_max_at": 47,
+  "boundary_ratio": 1.007,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.39,
+   0.404
+  ],
+  "review_mp4": "eden_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.04618,
+  "diff_max": 0.06186,
+  "diff_max_at": 151,
+  "boundary_ratio": 1.033,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.32,
+   0.323
+  ],
+  "review_mp4": "eden_v1280_review_24fps.mp4"
+ }
+}
