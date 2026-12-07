@@ -37,5 +37,6 @@ Status and measurements: `PROGRESS.md` (resume from there).
 * Cristo exposure 0.0 -> 1.2 (foreground mean luma 0.10 -> 0.20, dawn kept); Nehemías -3.3 -> -2.9.
 * Depth (optional in the brief) delivered for all frames: Cycles Z, log-mapped 1 m (white) .. 20 km/sky (black); volumes (clouds, smoke) have no surface and carry the depth behind them.
 * WebP q75 method 6 (-5 % at equal quality). Edén exceeds the brief's 150 KB/frame review threshold: reviewed at 100 %, it is real grass detail with no noise (static scene, camera-only motion).
-* La venida rendered on a free Kaggle GPU notebook (T4 x2, one Blender per GPU, OIDN as on CPU; GPU vs CPU mean difference 1.65/255) instead of Actions.
+* Pentecostés and La venida rendered on the free Kaggle GPU notebook (T4 x2, one Blender per GPU, OIDN as on CPU; GPU vs CPU mean difference 1.65/255) to unload the Actions queue; each station is rendered entirely on one device type. Only one Kaggle GPU session runs at a time (a second push cancels the first).
+* Sinaí: the first HD render had a black wedge in h1080 frames 72-77 (camera 0.05-0.4 m from the far-terrain mesh). `scripts/camera_path.py` now adds a smooth local lift (max 2.38 m, frames 19-164, x/y/angles/lens unchanged) keeping the camera >= 1.5 m above it; raycasts confirm no surface within 3 m in either frustum; frames 19-164 re-rendered.
 * Volume speed-up rejected: `volume_step_rate` has no effect in Blender 5 (unbiased volumes); `volume_biased=True` is 3.5x faster but washes out the clouds (mean difference 26/255).
