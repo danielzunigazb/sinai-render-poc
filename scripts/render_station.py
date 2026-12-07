@@ -25,6 +25,7 @@ for kv in filter(None,a.set.split(',')): k,v=kv.split('='); params[k]=float(v)
 mod=__import__(f'stations.{a.station}.scene',fromlist=['build'])
 t0=time.time(); sc=S.reset(); E=mod.build(sc,params); cam=S.camera(sc); tb=time.time()-t0
 S.render_settings(sc,tuple(map(int,a.res.split('x'))),a.spp,E['A']['exp'],a.threshold,depth=a.depth)
+import devices; DEV=devices.select(sc,a.device); sc.cycles.denoiser='OPENIMAGEDENOISE'; print('DEVICE',DEV,flush=True)   # same denoiser on CPU and GPU
 sc.render.use_persistent_data=True; sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_depth='16'
 print('BUILD_SECONDS',round(tb,1),flush=True)
 P=json.load(open(os.path.join(SD,a.path)))['poses'] if os.path.exists(os.path.join(SD,a.path)) else []
