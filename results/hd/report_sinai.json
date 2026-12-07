@@ -1,0 +1,53 @@
+{
+ "station": "sinai",
+ "dir": "03-sinai",
+ "variants": {
+  "h1080": {
+   "webp": {
+    "MB": 34.0,
+    "KB_mean": 138.3,
+    "KB_max": 171.9,
+    "KB_median": 146.4
+   },
+   "avif": {
+    "MB": 23.08,
+    "KB_mean": 93.9,
+    "KB_max": 107.9,
+    "KB_median": 101.3
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 255.3,
+    "min": 164.9,
+    "max": 449.0,
+    "cpu_h": 17.02
+   }
+  },
+  "v1280": {
+   "webp": {
+    "MB": 14.31,
+    "KB_mean": 58.2,
+    "KB_max": 121.6,
+    "KB_median": 66.6
+   },
+   "avif": {
+    "MB": 9.74,
+    "KB_mean": 39.6,
+    "KB_max": 67.5,
+    "KB_median": 46.7
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 130.9,
+    "min": 75.0,
+    "max": 251.0,
+    "cpu_h": 8.72
+   }
+  }
+ },
+ "depth_MB": {
+  "depth": 3.06,
+  "depth-v": 1.42
+ },
+ "errors": []
+}

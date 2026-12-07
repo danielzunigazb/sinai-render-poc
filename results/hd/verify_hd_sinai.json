@@ -1,0 +1,27 @@
+{
+ "station": "sinai",
+ "h1080": {
+  "diff_mean": 0.01696,
+  "diff_max": 0.03181,
+  "diff_max_at": 122,
+  "boundary_ratio": 1.063,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.389,
+   0.336
+  ],
+  "review_mp4": "sinai_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.02283,
+  "diff_max": 0.05567,
+  "diff_max_at": 137,
+  "boundary_ratio": 1.125,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.319,
+   0.367
+  ],
+  "review_mp4": "sinai_v1280_review_24fps.mp4"
+ }
+}
