@@ -12,6 +12,11 @@
    "corel_index": 2
   },
   {
+   "dir": "03-sinai",
+   "station": "sinai",
+   "corel_index": 3
+  },
+  {
    "dir": "07-cristo",
    "station": "cristo",
    "corel_index": 7
