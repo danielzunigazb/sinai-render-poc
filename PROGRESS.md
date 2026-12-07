@@ -36,7 +36,7 @@ re-dispatch only those with `frames=`. Exposure changes for HD: cristo exp 0.0 -
 | moriah | — | 199.1 (120.4–267.5) | 98.5 (60.0–157.0) | 47716522886 | **published** assets-hd b37f02b (webp h1080 137.4 KB/frame, v1280 64.4; ratio 1.032/1.039) |
 | sion | — | 212.9 (152.3–304.5) | 97.3 (63.6–136.0) | first: 47716535715 (withdrawn: vertical judder); re-render: 47764234068 (smoothed z) | **published** assets-hd f0f0707 (webp h1080 113.7 KB/frame, v1280 42.4; ratio 1.034/0.987) |
 | templo | — | 251.8 (149.3–321.9) | 101.8 (68.2–150.6) | first: 47716542098 (rejected: vertical judder); re-render: 47764221038 (smoothed z) | **published** assets-hd 1eae344 (webp h1080 118.4 KB/frame, v1280 50.3; ratio 1.045/1.027) |
-| nehemias | — | | | 47764244733 (first run cancelled before the z fix) | queued (smoothed z) |
+| nehemias | — | 238.9 (154.6–353.0) | 98.6 (67.3–157.7) | first: 47716548690 (cancelled before the z fix); full: 47764244733 (smoothed z) | **published** assets-hd 52fe2ff (webp h1080 43.7 KB/frame, v1280 15.0; ratio 1.003/1.0) |
 | cristo | — | 127.0 (85.2–173.5) | 84.9 (51.7–103.6) | Actions run 47716557074 (20/20 jobs, CPU, 24 spp) | **published** assets-hd cbcf8f4 (webp h1080 27.3 KB/frame, v1280 9.4; ratio 1.021/1.026) |
 | pentecostes | — | 16.7 (12.1–291.1) | 6.0 (3.9–24.7) | Kaggle T4x2 kernel corel-hd-pentecostes (GPU, 24 spp, 1.19 h) | **published** assets-hd a20f39e (webp h1080 66.4 KB/frame, v1280 25.5; ratio 1.015/1.011) |
 | nueva_jerusalen | — | 126.0 (90.3–188.1) | 48.3 (27.7–63.3) | Actions run 47716573665 (20/20 jobs, CPU, 24 spp) | **published** assets-hd 0daf4e0 (webp h1080 76.3 KB/frame, v1280 21.9; ratio 1.04/1.043) |

@@ -1,0 +1,53 @@
+{
+ "station": "nehemias",
+ "dir": "06-nehemias",
+ "variants": {
+  "h1080": {
+   "webp": {
+    "MB": 10.74,
+    "KB_mean": 43.7,
+    "KB_max": 51.1,
+    "KB_median": 43.7
+   },
+   "avif": {
+    "MB": 9.06,
+    "KB_mean": 36.9,
+    "KB_max": 42.8,
+    "KB_median": 36.4
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 238.9,
+    "min": 154.6,
+    "max": 353.0,
+    "cpu_h": 15.93
+   }
+  },
+  "v1280": {
+   "webp": {
+    "MB": 3.68,
+    "KB_mean": 15.0,
+    "KB_max": 17.8,
+    "KB_median": 15.0
+   },
+   "avif": {
+    "MB": 3.23,
+    "KB_mean": 13.1,
+    "KB_max": 14.8,
+    "KB_median": 13.1
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 98.6,
+    "min": 67.3,
+    "max": 157.7,
+    "cpu_h": 6.58
+   }
+  }
+ },
+ "depth_MB": {
+  "depth": 1.41,
+  "depth-v": 0.68
+ },
+ "errors": []
+}
