@@ -1,0 +1,53 @@
+{
+ "station": "pentecostes",
+ "dir": "08-pentecostes",
+ "variants": {
+  "h1080": {
+   "webp": {
+    "MB": 16.31,
+    "KB_mean": 66.4,
+    "KB_max": 71.1,
+    "KB_median": 66.2
+   },
+   "avif": {
+    "MB": 13.31,
+    "KB_mean": 54.1,
+    "KB_max": 56.2,
+    "KB_median": 54.1
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 16.7,
+    "min": 12.1,
+    "max": 291.1,
+    "cpu_h": 1.11
+   }
+  },
+  "v1280": {
+   "webp": {
+    "MB": 6.27,
+    "KB_mean": 25.5,
+    "KB_max": 26.6,
+    "KB_median": 25.4
+   },
+   "avif": {
+    "MB": 5.49,
+    "KB_mean": 22.4,
+    "KB_max": 23.3,
+    "KB_median": 22.6
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 6.0,
+    "min": 3.9,
+    "max": 24.7,
+    "cpu_h": 0.4
+   }
+  }
+ },
+ "depth_MB": {
+  "depth": 1.93,
+  "depth-v": 1.11
+ },
+ "errors": []
+}

@@ -38,5 +38,5 @@ re-dispatch only those with `frames=`. Exposure changes for HD: cristo exp 0.0 -
 | templo | — | | | 47716542098 | rendering |
 | nehemias | — | | | 47716548690 | rendering |
 | cristo | — | | | 47716557074 | rendering |
-| pentecostes | — | | | Actions 47716565877 cancelled before start -> Kaggle kernel corel-hd-pentecostes (T4 x2, 1 Blender per GPU, 24 spp) | rendering (Kaggle) |
+| pentecostes | — | 16.7 (12.1–291.1) | 6.0 (3.9–24.7) | Kaggle T4x2 kernel corel-hd-pentecostes (GPU, 24 spp, 1.19 h) | **published** assets-hd a20f39e (webp h1080 66.4 KB/frame, v1280 25.5; ratio 1.015/1.011) |
 | nueva_jerusalen | — | | | 47716573665 | rendering |
