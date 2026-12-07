@@ -1,0 +1,75 @@
+{
+ "station": "templo",
+ "h1080": {
+  "diff_mean": 0.01001,
+  "diff_max": 0.02251,
+  "diff_max_at": 101,
+  "boundary_ratio": 1.01,
+  "flicker_outliers": [
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138
+  ],
+  "first_last_luma": [
+   0.549,
+   0.525
+  ],
+  "review_mp4": "templo_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.00742,
+  "diff_max": 0.01546,
+  "diff_max_at": 97,
+  "boundary_ratio": 0.999,
+  "flicker_outliers": [
+   31,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   70,
+   75,
+   76,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   185
+  ],
+  "first_last_luma": [
+   0.56,
+   0.566
+  ],
+  "review_mp4": "templo_v1280_review_24fps.mp4"
+ }
+}
