@@ -1,0 +1,27 @@
+{
+ "station": "nueva_jerusalen",
+ "h1080": {
+  "diff_mean": 0.02,
+  "diff_max": 0.03066,
+  "diff_max_at": 133,
+  "boundary_ratio": 1.04,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.502,
+   0.498
+  ],
+  "review_mp4": "nueva_jerusalen_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.00602,
+  "diff_max": 0.00857,
+  "diff_max_at": 129,
+  "boundary_ratio": 1.043,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.53,
+   0.536
+  ],
+  "review_mp4": "nueva_jerusalen_v1280_review_24fps.mp4"
+ }
+}
