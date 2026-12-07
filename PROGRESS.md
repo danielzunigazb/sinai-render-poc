@@ -23,6 +23,7 @@ Jerusalem through time (K3 limestone, same DEM/frame as Moriah) · Eternity (K4 
 Pilots at frames 0 and 179 do not catch objects crossing the lens mid-path (Nehemias run 1). Before every full run: `scripts/path_sweep.sh <station>` (10 frames, 320x180, 4 spp, ~2 min locally).
 
 ## HD batch (second delivery, BRIEF-render-HD) — started 2026-12-06
+**Status 2026-12-07: COMPLETE — all 10 stations verified and published on `assets-hd` (cbcd93b+); report in `REPORT_HD.md`.**
 Spec: h1080 1920x1080 + v1280 720x1280 (vertical = separate camera, `stations/<name>/hd.json`), 240 frames (`camera_path_240.json`,
 frame 0 identical to delivery 1), 8-bit depth (480x270 / 180x320), WebP q75 + AVIF q50 encoded in each job. Workflow `render-hd.yml`.
 Resume: `scripts/fetch_hd.sh <station> <run ids...>` merges every run's artifacts, then `assemble_hd.py` reports missing frames ->

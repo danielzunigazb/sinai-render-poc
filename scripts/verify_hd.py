@@ -18,7 +18,7 @@ for v in ('h1080', 'v1280'):
                   boundary_ratio=round(float(d[bnd].mean() / d[inner].mean()), 3), flicker_outliers=[int(k + 1) for k in np.where(z > 6)[0]],
                   first_last_luma=[round(float(A[0].mean()), 3), round(float(A[-1].mean()), 3)])
     mp4 = os.path.join(out, f'{st}_{v}_review_24fps.mp4')
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-framerate', '24', '-i', os.path.join(src, v, 'f_%03d.webp'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', mp4], check=True)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-framerate', '24', '-i', os.path.join(src, v, 'f_%03d.webp'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-maxrate', '18M', '-bufsize', '36M', mp4], check=True)
     rep[v]['review_mp4'] = os.path.basename(mp4)
     ks = [0, 40, 80, 120, 160, 200, 239]; th = [Image.open(fs[k]).convert('RGB') for k in ks]
     tw, tt = (320, 180) if v == 'h1080' else (144, 256); sheet = Image.new('RGB', (len(ks) * (tw + 4), tt), 'white')
