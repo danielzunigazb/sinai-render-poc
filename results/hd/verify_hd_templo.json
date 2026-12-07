@@ -1,0 +1,27 @@
+{
+ "station": "templo",
+ "h1080": {
+  "diff_mean": 0.00969,
+  "diff_max": 0.0145,
+  "diff_max_at": 134,
+  "boundary_ratio": 1.045,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.549,
+   0.525
+  ],
+  "review_mp4": "templo_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.0071,
+  "diff_max": 0.00973,
+  "diff_max_at": 134,
+  "boundary_ratio": 1.027,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.56,
+   0.566
+  ],
+  "review_mp4": "templo_v1280_review_24fps.mp4"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "station": "templo",
+ "dir": "05-templo",
+ "variants": {
+  "h1080": {
+   "webp": {
+    "MB": 29.1,
+    "KB_mean": 118.4,
+    "KB_max": 122.8,
+    "KB_median": 118.7
+   },
+   "avif": {
+    "MB": 21.43,
+    "KB_mean": 87.2,
+    "KB_max": 88.1,
+    "KB_median": 87.2
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 251.8,
+    "min": 149.3,
+    "max": 321.9,
+    "cpu_h": 16.79
+   }
+  },
+  "v1280": {
+   "webp": {
+    "MB": 12.36,
+    "KB_mean": 50.3,
+    "KB_max": 51.7,
+    "KB_median": 50.4
+   },
+   "avif": {
+    "MB": 8.93,
+    "KB_mean": 36.3,
+    "KB_max": 37.4,
+    "KB_median": 36.2
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 101.8,
+    "min": 68.2,
+    "max": 150.6,
+    "cpu_h": 6.79
+   }
+  }
+ },
+ "depth_MB": {
+  "depth": 1.4,
+  "depth-v": 0.59
+ },
+ "errors": []
+}
