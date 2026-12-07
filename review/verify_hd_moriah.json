@@ -1,0 +1,27 @@
+{
+ "station": "moriah",
+ "h1080": {
+  "diff_mean": 0.02705,
+  "diff_max": 0.03715,
+  "diff_max_at": 112,
+  "boundary_ratio": 1.032,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.444,
+   0.51
+  ],
+  "review_mp4": "moriah_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.03555,
+  "diff_max": 0.05913,
+  "diff_max_at": 121,
+  "boundary_ratio": 1.039,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.371,
+   0.437
+  ],
+  "review_mp4": "moriah_v1280_review_24fps.mp4"
+ }
+}

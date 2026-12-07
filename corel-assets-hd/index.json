@@ -5,6 +5,11 @@
    "dir": "01-eden",
    "station": "eden",
    "corel_index": 1
+  },
+  {
+   "dir": "02-moriah",
+   "station": "moriah",
+   "corel_index": 2
   }
  ]
 }
