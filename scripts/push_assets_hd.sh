@@ -4,6 +4,21 @@
 set -e
 REPO=/home/user/sinai-render-poc; WT=/home/user/dl/assets_hd_wt; SRC=/home/user/dl/hd
 cd $REPO
+# Guard: every station folder must have a clean verification (review/verify_hd_<st>.json, no flicker outliers in either variant),
+# unless listed in ACCEPT="st1 st2" after manual review. Prevents an unverified/rejected station riding along with another publish.
+python3 - "$SRC" "${ACCEPT:-}" <<'EOF' || { echo "push_assets_hd: refusing to publish"; exit 1; }
+import sys, os, json
+src, acc = sys.argv[1], sys.argv[2].split(); root = os.path.join(src, 'delivery', 'corel-assets-hd'); bad = []
+for d in sorted(os.listdir(root)):
+    m = os.path.join(root, d, 'manifest.json')
+    if not os.path.isfile(m): continue
+    st = json.load(open(m))['station']; v = os.path.join(src, 'review', f'verify_hd_{st}.json')
+    if st in acc: continue
+    if not os.path.isfile(v): bad.append(f'{st}: no verify report'); continue
+    j = json.load(open(v)); o = {k: j[k]['flicker_outliers'] for k in ('h1080', 'v1280') if j[k]['flicker_outliers']}
+    if o: bad.append(f'{st}: flicker outliers {o}')
+print('\n'.join(bad) or 'guard: all stations verified'); sys.exit(1 if bad else 0)
+EOF
 if [ ! -d $WT ]; then
   if git ls-remote --exit-code --heads origin assets-hd >/dev/null; then
     git fetch -q origin assets-hd && git worktree add -q $WT assets-hd
