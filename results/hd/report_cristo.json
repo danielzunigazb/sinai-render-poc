@@ -1,0 +1,53 @@
+{
+ "station": "cristo",
+ "dir": "07-cristo",
+ "variants": {
+  "h1080": {
+   "webp": {
+    "MB": 6.71,
+    "KB_mean": 27.3,
+    "KB_max": 31.1,
+    "KB_median": 26.8
+   },
+   "avif": {
+    "MB": 6.14,
+    "KB_mean": 25.0,
+    "KB_max": 29.0,
+    "KB_median": 24.3
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 127.0,
+    "min": 85.2,
+    "max": 173.5,
+    "cpu_h": 8.47
+   }
+  },
+  "v1280": {
+   "webp": {
+    "MB": 2.31,
+    "KB_mean": 9.4,
+    "KB_max": 9.8,
+    "KB_median": 9.4
+   },
+   "avif": {
+    "MB": 2.34,
+    "KB_mean": 9.5,
+    "KB_max": 10.0,
+    "KB_median": 9.5
+   },
+   "s_per_frame": {
+    "n": 240,
+    "mean": 84.9,
+    "min": 51.7,
+    "max": 103.6,
+    "cpu_h": 5.66
+   }
+  }
+ },
+ "depth_MB": {
+  "depth": 1.47,
+  "depth-v": 0.77
+ },
+ "errors": []
+}
