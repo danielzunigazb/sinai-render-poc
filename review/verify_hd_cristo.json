@@ -1,0 +1,27 @@
+{
+ "station": "cristo",
+ "h1080": {
+  "diff_mean": 0.00275,
+  "diff_max": 0.00329,
+  "diff_max_at": 138,
+  "boundary_ratio": 1.021,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.523,
+   0.512
+  ],
+  "review_mp4": "cristo_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.00311,
+  "diff_max": 0.00386,
+  "diff_max_at": 123,
+  "boundary_ratio": 1.026,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.398,
+   0.383
+  ],
+  "review_mp4": "cristo_v1280_review_24fps.mp4"
+ }
+}
