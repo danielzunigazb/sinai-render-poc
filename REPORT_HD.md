@@ -1,7 +1,7 @@
 # COREL — entrega HD (BRIEF-render-HD): informe final (7-dic-2026)
 
 ## Resultado
-**Las 10 estaciones están renderizadas, verificadas y publicadas** en la rama `assets-hd` de este repo (último commit `cbcd93b`).
+**Las 10 estaciones están renderizadas, verificadas y publicadas** en la rama `assets-hd` de este repo (último commit `347378d`).
 Coste $0: CPU de GitHub Actions en el repo público y la GPU gratuita de Kaggle (sólo Pentecostés).
 
 * `corel-assets-hd/index.json` = `{"version":"hd-v1","stations":[{dir,station,corel_index}]}` con las 10 estaciones (01-eden … 10-nueva_jerusalen).
