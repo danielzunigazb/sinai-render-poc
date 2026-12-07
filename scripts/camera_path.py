@@ -36,6 +36,17 @@ if __name__=='__main__':
     P=[pose(k/(N-1)) for k in range(N)]
     z=np.array([p['zg'] for p in P]); zs=np.convolve(np.pad(z,(6,6),mode='edge'),np.ones(13)/13,mode='valid')   # smooth the camera's vertical path
     for p,zz in zip(P,zs): p['z']=float(zz); p['h']=float(zz-gz_s(p['x'],p['y']))
+    # keep >=1.5 m above the FAR terrain mesh too (coarse 70 m grid, zoff -6 m) — it pokes above the near terrain on a dune near frame
+    # 75 of the 240-frame path and cut the bottom of the frame. Lift = local deficit, dilated and smoothed, so the move stays smooth.
+    _f=np.load('data/terrain_far.npz'); fu,fv,FH=_f['us'],_f['vs'],_f['H']-6.0
+    def gf(x,y):
+        i=np.clip((x-fu[0])/(fu[1]-fu[0]),0,len(fu)-1.001); j=np.clip((y-fv[0])/(fv[1]-fv[0]),0,len(fv)-1.001); i0=int(i); j0=int(j); fx=i-i0; fy=j-j0
+        return float(FH[j0,i0]*(1-fx)*(1-fy)+FH[j0,i0+1]*fx*(1-fy)+FH[j0+1,i0]*(1-fx)*fy+FH[j0+1,i0+1]*fx*fy)
+    deficit=np.array([max(0.0,max(gf(p['x']+a,p['y']+b) for a in (-4,0,4) for b in (-4,0,4,8))+1.5-p['z']) for p in P])
+    W=2*round(15*(N-1)/179)+1; dil=np.array([deficit[max(0,k-W//2):k+W//2+1].max() for k in range(N)])
+    lift=np.convolve(np.pad(dil,(W//2,W//2),mode='edge'),np.ones(W)/W,mode='valid')
+    for p,l in zip(P,lift): p['z']=float(p['z']+l); p['h']=float(p['z']-gz_s(p['x'],p['y']))
+    print('far-terrain lift: max %.2f m over %d frames'%(lift.max(),int((lift>0.01).sum())))
     json.dump({'station':'sinai','version':2,'frames':N,'frame_size':[1920,1080],'poses':[dict(frame=k,**p) for k,p in enumerate(P)]},open(sys.argv[2] if len(sys.argv)>2 else 'data/camera_path_sinai.json','w'),indent=1)
     for k in (0,45,90,135,N-1): p=P[k]; print(k,{a:round(b,1) for a,b in p.items() if a in('x','y','z','yaw','pitch','lens')})
     ds=[math.dist((P[i]['x'],P[i]['y'],P[i]['z']),(P[i+1]['x'],P[i+1]['y'],P[i+1]['z'])) for i in range(N-1)]; print('path length %.0f m, step max %.2f m'%(sum(ds),max(ds)))
