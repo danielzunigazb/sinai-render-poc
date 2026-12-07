@@ -32,7 +32,7 @@ re-dispatch only those with `frames=`. Exposure changes for HD: cristo exp 0.0 -
 |---|---|---|---|---|---|
 | sinai | 47715283778 | 306–333 | 140–165 | 47716528999 | rendering |
 | eden | 47715285985 | 198–211 | 124–149 | 47716515909 | rendering |
-| venida | 47715287985 | 756–996 @24spp | 487–499 @24spp | 47718343227 (16 spp, chunk_h 12) | rendering |
+| venida | 47715287985 (Actions CPU) + Kaggle pilot | CPU 756–996 @24; Kaggle T4x2 141 @16 | CPU ~490 @24; Kaggle 68–73 @16 | Actions 47718343227 cancelled -> Kaggle kernel corel-hd-venida (GPU T4, 1 Blender per GPU, OIDN; GPU vs CPU mean diff 1.65/255) | rendering on Kaggle |
 | moriah | — | | | 47716522886 | rendering |
 | sion | — | | | 47716535715 | rendering |
 | templo | — | | | 47716542098 | rendering |
