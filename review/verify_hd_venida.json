@@ -1,0 +1,27 @@
+{
+ "station": "venida",
+ "h1080": {
+  "diff_mean": 0.00542,
+  "diff_max": 0.0063,
+  "diff_max_at": 132,
+  "boundary_ratio": 1.014,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.502,
+   0.486
+  ],
+  "review_mp4": "venida_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.00692,
+  "diff_max": 0.00867,
+  "diff_max_at": 96,
+  "boundary_ratio": 1.022,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.411,
+   0.336
+  ],
+  "review_mp4": "venida_v1280_review_24fps.mp4"
+ }
+}

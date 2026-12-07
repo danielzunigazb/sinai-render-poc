@@ -42,6 +42,11 @@
    "corel_index": 8
   },
   {
+   "dir": "09-venida",
+   "station": "venida",
+   "corel_index": 9
+  },
+  {
    "dir": "10-nueva_jerusalen",
    "station": "nueva_jerusalen",
    "corel_index": 10
