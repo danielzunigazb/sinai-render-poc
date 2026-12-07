@@ -1,0 +1,27 @@
+{
+ "station": "nehemias",
+ "h1080": {
+  "diff_mean": 0.0142,
+  "diff_max": 0.01981,
+  "diff_max_at": 230,
+  "boundary_ratio": 1.003,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.427,
+   0.344
+  ],
+  "review_mp4": "nehemias_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.00845,
+  "diff_max": 0.01138,
+  "diff_max_at": 102,
+  "boundary_ratio": 1.0,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.336,
+   0.307
+  ],
+  "review_mp4": "nehemias_v1280_review_24fps.mp4"
+ }
+}

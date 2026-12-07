@@ -1,0 +1,11 @@
+{
+ "station": "nehemias",
+ "corel_index": 6,
+ "frames": 240,
+ "hero_frame": 0,
+ "variants": [
+  "h1080",
+  "v1280"
+ ],
+ "depth": true
+}
