@@ -1,0 +1,27 @@
+{
+ "station": "pentecostes",
+ "h1080": {
+  "diff_mean": 0.0073,
+  "diff_max": 0.00914,
+  "diff_max_at": 144,
+  "boundary_ratio": 1.015,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.496,
+   0.489
+  ],
+  "review_mp4": "pentecostes_h1080_review_24fps.mp4"
+ },
+ "v1280": {
+  "diff_mean": 0.00668,
+  "diff_max": 0.00925,
+  "diff_max_at": 142,
+  "boundary_ratio": 1.011,
+  "flicker_outliers": [],
+  "first_last_luma": [
+   0.629,
+   0.489
+  ],
+  "review_mp4": "pentecostes_v1280_review_24fps.mp4"
+ }
+}

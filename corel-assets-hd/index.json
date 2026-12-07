@@ -10,6 +10,16 @@
    "dir": "02-moriah",
    "station": "moriah",
    "corel_index": 2
+  },
+  {
+   "dir": "03-sinai",
+   "station": "sinai",
+   "corel_index": 3
+  },
+  {
+   "dir": "08-pentecostes",
+   "station": "pentecostes",
+   "corel_index": 8
   }
  ]
 }
