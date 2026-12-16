@@ -21,7 +21,7 @@ def build(sc,A):
     m_sea=mat('sea_of_glass',(0.03,0.04,0.05,1),0.0,float(A.get('sea_roughness',0.01)),0.0)
     m_jasper=mat('jasper',(0.62,0.74,0.66,1),0.0,0.18,0.35,emit=((0.70,0.85,0.75,1),float(A.get('jasper_glow',0.35))))
     m_pearl=mat('pearl',(0.95,0.93,0.90,1),0.0,0.25,0.0,emit=((1.0,0.97,0.92,1),float(A.get('pearl_glow',2.0))))
-    m_gold=mat('gold_glass',(0.92,0.58,0.18,1),1.0,float(A.get('gold_roughness',0.18)),0.0,emit=((1.0,0.68,0.30,1),float(A.get('gold_glow',0.8))))
+    m_gold=mat('gold_glass',(0.92,0.58,0.18,1),float(A.get('gold_metallic',1.0)),float(A.get('gold_roughness',0.18)),0.0,emit=((1.0,0.68,0.30,1),float(A.get('gold_glow',0.8))))
     m_river=mat('water_of_life',(0.70,0.90,1.0,1),0.0,0.02,0.0,emit=((0.75,0.92,1.0,1),float(A.get('river_glow',1.2))))
     sb=bmesh.new(); J.box(sb,(0,2000,-0.5),(40000,40000,1.0)); J.link_bm(sc,'sea',sb,m_sea)
     # the wall: square, 1800 m side, near face at y=600; gates (pearl) at x=-600,0,600 on the near face, others on the sides
