@@ -61,15 +61,34 @@ def build(sc,A):
         if side>0 and -340<y<-120: continue
         if math.sin(y*0.09)+0.6*math.sin(y*0.23+side)<-0.3: continue
         inst(reeds[i%3],x,y,gz(x,y)-0.1,rng.uniform(0.6,1.1),rng.uniform(0,6.3))
-    m_gr=AS.leaf_mat('meadow_grass',[(0.08,0.16,0.03,1),(0.22,0.30,0.07,1)],0.35); grass=[AS.new_obj(f'g{i}',AS.make_grass(3400+i,0.32,90),[m_gr]) for i in range(4)]
+    meadow_materials = [
+        AS.leaf_mat('meadow_grass', [(0.075, 0.15, 0.025, 1), (0.19, 0.28, 0.055, 1)], 0.38),
+        AS.leaf_mat('meadow_grass_warm', [(0.11, 0.17, 0.035, 1), (0.25, 0.29, 0.085, 1)], 0.44),
+    ]
+    # Keep most of the meadow low and wide. Taller blades cluster in sheltered patches.
+    grass = [
+        [AS.new_obj(f'g{group}_{i}', AS.make_grass(3400 + group * 4 + i, height, blades),
+                    [meadow_materials[i % 2]]) for i in range(4)]
+        for group, (height, blades) in enumerate([(0.13, 48), (0.22, 68), (0.31, 80)])
+    ]
     flw=[AS.leaf_mat('flower_y',[(0.85,0.65,0.08,1),(0.95,0.80,0.20,1)],0.5),AS.leaf_mat('flower_w',[(0.85,0.85,0.80,1),(0.95,0.95,0.92,1)],0.5),AS.leaf_mat('flower_r',[(0.55,0.05,0.04,1),(0.75,0.12,0.08,1)],0.5)]
     flowers=[AS.new_obj(f'f{i}',AS.make_grass(3500+i,0.3,14),[flw[i]]) for i in range(3)]
     cx=float(K1.river_x(-300))+14
     for i in range(int(A.get('grass',30000))):
         x=cx+rng.uniform(-30,35); y=rng.uniform(-312,-170)
         if dist_river(x,y)<8: continue
-        if rng.random()<0.13: inst(flowers[i%3],x,y,gz(x,y)-0.02,rng.uniform(0.7,1.3),rng.uniform(0,6.3))
-        else: inst(grass[i%4],x,y,gz(x,y)-0.02,rng.uniform(0.5,1.3),rng.uniform(0,6.3),1,1,rng.uniform(0.6,1.2))
+        # Overlap waves of different scales to create irregular patches with gradual edges.
+        patch = (0.5 + 0.23 * math.sin(0.36*x + 0.19*y)
+                 + 0.17 * math.sin(0.22*x - 0.51*y)
+                 + 0.10 * math.sin(0.79*x + 0.41*y))
+        z = gz(x, y) - 0.015
+        if rng.random() < 0.015 + 0.10 * patch**2:
+            inst(flowers[i % len(flowers)], x, y, z, rng.uniform(0.6, 1), rng.uniform(0, 2*math.pi))
+            continue
+        group = min(len(grass) - 1, int((patch + rng.random()) * 1.45))
+        width = rng.uniform(1.35, 2.2)
+        inst(grass[group][rng.integers(4)], x, y, z, rng.uniform(0.65, 1.3),
+             rng.uniform(0, 2*math.pi), width, width, rng.uniform(0.65, 1.05), tilt=0.18)
     # morning mist lying on the river
     if A.get('smoke',1)>0:
         S.volume_column('river_mist',float(K1.river_x(100)),100,0.0,7,420,float(A.get('mist',0.025)),color=(0.92,0.92,0.93,1),absorb=(0.05,0.05,0.05,1),shear=0.0,base=0.6,seed=51)
