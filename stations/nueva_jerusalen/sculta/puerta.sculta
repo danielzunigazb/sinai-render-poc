@@ -1,0 +1,21 @@
+# Puerta central de Nueva Jerusalén. Metros, frente hacia -Y.
+units("m")
+
+# Marco profundo, con un paso de 64 m de luz libre detrás de la fachada.
+jaspe = box(88, 20, 94, z0=0)
+  | cut(box(64, 24, 65, z0=-2))
+  | bevel(vertical, 0.7, segs=2)
+  | mat("jaspe", color=(0.47, 0.62, 0.55), roughness=0.38)
+
+# La fachada de perla reduce el vano solo hasta los 60 × 58 m de la escena.
+perla = box(80, 4, 88, z0=0)
+  | cut(box(60, 8, 60, z0=-2))
+  | bevel(vertical, 0.5, segs=2)
+  | move(0, -12, 0)
+  | mat("perla", color=(0.92, 0.86, 0.72), metallic=0.15, roughness=0.34)
+
+# Borde dorado fino que deja visible el jaspe y la perla en los laterales.
+oro = box(67, 1.5, 70, z0=0)
+  | cut(box(60, 4, 60, z0=-2))
+  | move(0, -14.75, 0)
+  | mat("oro", color=(0.84, 0.57, 0.22), metallic=0.72, roughness=0.32)

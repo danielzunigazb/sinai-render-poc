@@ -15,6 +15,20 @@ def mat(name,col,metal=0.0,rough=0.3,trans=0.0,emit=None,ior=1.5):
     b.inputs['Transmission Weight'].default_value=trans; b.inputs['IOR'].default_value=ior
     if emit: b.inputs['Emission Color'].default_value=emit[0]; b.inputs['Emission Strength'].default_value=emit[1]
     return m
+
+def import_sculta_gate(x, y):
+    """Place the gate authored at z=0 and facing -Y; Blender converts GLB axes on import."""
+    path = os.path.join(HERE, 'sculta', 'puerta.glb')
+    before = set(bpy.context.scene.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    imported = set(bpy.context.scene.objects) - before
+    if sum(obj.type == 'MESH' for obj in imported) != 3:
+        raise RuntimeError(f'Sculta gate must contain three mesh parts: {path}')
+    for obj in imported:
+        if obj.parent not in imported:
+            obj.location.x += x
+            obj.location.y += y
+
 def build(sc,A):
     A=dict(A); rng=np.random.default_rng(3)
     gz=lambda x,y: 0.0
@@ -35,12 +49,15 @@ def build(sc,A):
             if gd<gw/2: J.box(wb,(x,y,gh+(H-gh)/2),(seg+0.05,T,H-gh),a)
             else: J.box(wb,(x,y,H/2),(seg+0.05,T,H),a)
         for gx,gy in gates:
+            if gx == cx and gy == S0:
+                continue  # only the centre gate uses the Sculta model
             for s in (-1,1): J.box(gb,(gx+math.cos(a)*s*(gw/2+5),gy+math.sin(a)*s*(gw/2+5),(H+14)/2),(10,T+6,H+14),a)
             J.box(gb,(gx,gy,gh+3),(gw+2,T+4,6),a)
     c=[(cx-L/2,S0),(cx+L/2,S0),(cx+L/2,S0+L),(cx-L/2,S0+L)]
     for k in range(4):
         p0,p1=c[k],c[(k+1)%4]; gates=[(p0[0]+(p1[0]-p0[0])*f,p0[1]+(p1[1]-p0[1])*f) for f in (1/6,1/2,5/6)]; face(p0,p1,gates)
     J.link_bm(sc,'jasper_wall',wb,m_jasper); J.link_bm(sc,'pearl_gates',gb,m_pearl)
+    import_sculta_gate(cx, S0)
     # the city of gold: tiers of towers rising to the centre; the street of gold through the middle gate
     tb=bmesh.new()
     for i in range(int(A.get('towers',1400))):
