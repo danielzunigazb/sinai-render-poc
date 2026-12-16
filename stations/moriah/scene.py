@@ -19,7 +19,10 @@ def build(sc,A=None):
     us,vs,H=S.load_npz(os.path.join(TER,'terrain_near.npz')); near=S.heightfield_mesh(sc,'terrain_near',us,vs,H)
     uf,vf,Hf=S.load_npz(os.path.join(TER,'terrain_far.npz')); far=S.heightfield_mesh(sc,'terrain_far',uf,vf,Hf,zoff=-4.0)
     gz=S.ground_sampler(us,vs,H)
-    tm=K3.terrain_material(); near.data.materials.append(tm); far.data.materials.append(tm)
+    terrain_material = K3.terrain_material()
+    near_grass_cover = A.get('near_grass_cover')
+    near.data.materials.append(terrain_material if near_grass_cover is None else K3.terrain_material(grass=float(near_grass_cover)))
+    far.data.materials.append(terrain_material)
     def nz(x,y,d=2.0):
         dx=(gz(x+d,y)-gz(x-d,y))/(2*d); dy=(gz(x,y+d)-gz(x,y-d))/(2*d); return 1/math.sqrt(1+dx*dx+dy*dy)
     def coll(n): c=bpy.data.collections.new(n); sc.collection.children.link(c); return c
