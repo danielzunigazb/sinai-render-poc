@@ -31,7 +31,7 @@ def ground_sampler(us,vs,H):
 # ------------------------------------------------------------------ sky + aerial perspective
 def sky_node(g,A):
     return g.node('ShaderNodeTexSky',sky_type='MULTIPLE_SCATTERING',sun_elevation=math.radians(A['sun_el']),sun_rotation=math.radians(A['sun_rot']),
-                  altitude=A.get('altitude',1500.0),sun_size=math.radians(0.6),sun_intensity=1.0,air_density=A.get('air',1.0),aerosol_density=A.get('aerosol',1.6),ozone_density=1.0)
+                  altitude=A.get('altitude',1500.0),sun_size=math.radians(A.get('sun_size',0.6)),sun_intensity=1.0,air_density=A.get('air',1.0),aerosol_density=A.get('aerosol',1.6),ozone_density=1.0)
 def world(sc,A):
     w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; wt=w.node_tree; wt.nodes.clear(); wg=G(wt)
     sky=sky_node(wg,A); bg=wg.node('ShaderNodeBackground'); wg.l.new(sky.outputs[0],bg.inputs['Color']); bg.inputs['Strength'].default_value=1.0
